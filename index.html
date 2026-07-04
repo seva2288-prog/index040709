@@ -1,0 +1,3403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Тотал-Апп 21.0 — Форы PRO</title>
+    <style>
+        /* ===== БАЗОВЫЕ СТИЛИ ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0b0e14;
+            color: #e0e0e0;
+            height: 100vh;
+            overflow: hidden;
+            user-select: none;
+        }
+        body.light {
+            background: #f0f2f5;
+            color: #1a1a1a;
+        }
+        body.light .app-wrapper {
+            background: #f0f2f5;
+        }
+        body.light .header {
+            background: #f0f2f5;
+        }
+        body.light .screen {
+            background: #f0f2f5;
+        }
+        body.light .swipe-indicator {
+            background: #f0f2f5;
+        }
+        body.light .input-grid input {
+            background: #ffffff !important;
+            color: #1a1a1a !important;
+            border: 1px solid #d0d5dd !important;
+        }
+        body.light .input-row-custom .field input {
+            background: #ffffff !important;
+            color: #1a1a1a !important;
+            border: 1px solid #d0d5dd !important;
+        }
+        body.light .total-display-custom {
+            background: #ffffff !important;
+            color: #1a1a1a !important;
+            border: 1px solid #d0d5dd !important;
+        }
+        body.light .total-display-custom .value {
+            color: #f7931a !important;
+        }
+        body.light .bk-row input {
+            background: #ffffff !important;
+            color: #1a1a1a !important;
+            border: 1px solid #d0d5dd !important;
+        }
+        body.light .bk-row {
+            background: #ffffff !important;
+        }
+        body.light .period-buttons button {
+            border-color: #d0d5dd;
+            color: #555;
+        }
+        body.light .period-buttons button.active {
+            background: #f7931a;
+            color: #000;
+            border-color: #f7931a;
+        }
+        body.light .input-row .field input,
+        body.light .timer-row,
+        body.light .forecast-card,
+        body.light .advice-box,
+        body.light .match-name-input,
+        body.light .history-item,
+        body.light .stats-card,
+        body.light .chart-container,
+        body.light .modal-box,
+        body.light .history-filters button,
+        body.light .expected-total,
+        body.light .settings-card,
+        body.light .segments-block,
+        body.light .checklist-modal,
+        body.light .analysis-modal,
+        body.light .virtual-bk-box,
+        body.light .scenario-box,
+        body.light .recommended-line-box,
+        body.light .verdict-box,
+        body.light .inversion-box,
+        body.light .insights-box,
+        body.light .streak-box,
+        body.light .perfect-box,
+        body.light .f-card,
+        body.light .f-mode-toggle button,
+        body.light .glass-card {
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+        body.light .f-card {
+            border-color: #d0d5dd !important;
+        }
+        body.light .heatmap-cell.empty {
+            background: #e8ecf1 !important;
+            color: #888 !important;
+        }
+        body.light .heatmap-cell.green {
+            background: #d4edda !important;
+            color: #155724 !important;
+        }
+        body.light .heatmap-cell.yellow {
+            background: #fff3cd !important;
+            color: #856404 !important;
+        }
+        body.light .heatmap-cell.red {
+            background: #f8d7da !important;
+            color: #721c24 !important;
+        }
+        body.light .corridor-box {
+            background: #ffffff !important;
+        }
+        body.light .inversion-box {
+            background: #ffffff !important;
+        }
+        body.light .f-vs-total {
+            background: #ffffff !important;
+        }
+        body.light .opponent-stats {
+            background: #ffffff !important;
+        }
+        body.light .dynamic-correction {
+            background: #ffffff !important;
+        }
+        body.light .virtual-bk-box {
+            background: #ffffff !important;
+        }
+        body.light .scenario-box {
+            background: #ffffff !important;
+        }
+        body.light .perfect-box {
+            background: #ffffff !important;
+        }
+        body.light .modal-box select,
+        body.light .modal-box input {
+            background: #ffffff !important;
+            color: #1a1a1a !important;
+            border: 1px solid #d0d5dd !important;
+        }
+        body.light .settings-card input,
+        body.light .settings-card select {
+            background: #ffffff !important;
+            color: #1a1a1a !important;
+            border: 1px solid #d0d5dd !important;
+        }
+        body.light .match-name-input {
+            background: #ffffff !important;
+            color: #1a1a1a !important;
+            border: 1px solid #d0d5dd !important;
+        }
+        body.light .checklist-modal {
+            background: #ffffff !important;
+        }
+        body.light .analysis-modal {
+            background: #ffffff !important;
+        }
+        body.light .checklist-item {
+            border-color: #d0d5dd;
+        }
+        body.light .analysis-item {
+            border-color: #d0d5dd;
+        }
+        body.light .virtual-bk-box .bk-comparison {
+            background: #f0f2f5;
+        }
+        body.light .scenario-item {
+            border-color: #d0d5dd;
+        }
+        body.light .f-row {
+            border-color: #d0d5dd;
+        }
+        body.light .f-comparison {
+            background: #f0f2f5;
+        }
+        body.light .perfect-grid .item {
+            border-color: #d0d5dd;
+        }
+        body.light .toast-notification {
+            background: #ffffff;
+            color: #1a1a1a;
+            border-color: #f7931a;
+        }
+        body.light .toast-notification.success {
+            background: #d4edda;
+            color: #155724;
+            border-color: #2ecc71;
+        }
+        body.light .toast-notification.error {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #e74c3c;
+        }
+
+        /* ===== ОСНОВНЫЕ СТИЛИ ===== */
+        .app-wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #0b0e14;
+            position: relative;
+            overflow: hidden;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px 6px 16px;
+            background: #0b0e14;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+        .header h1 {
+            font-size: 20px;
+            color: #f7931a;
+            font-weight: 700;
+        }
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .header-actions button {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform 0.15s;
+        }
+        .header-actions button:active {
+            transform: scale(0.9);
+        }
+        .header-actions .theme-btn {
+            font-size: 24px;
+        }
+
+        .screens-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+            touch-action: pan-y;
+            scroll-behavior: smooth;
+        }
+        .screen {
+            min-width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 8px 14px 70px 14px;
+            background: #0b0e14;
+            -webkit-overflow-scrolling: touch;
+        }
+        .screen::-webkit-scrollbar {
+            width: 2px;
+        }
+        .screen::-webkit-scrollbar-thumb {
+            background: #2a3140;
+            border-radius: 4px;
+        }
+
+        /* ===== СТИЛИ ДЛЯ ВВОДА (СВЕТЛЫЙ ФОН) ===== */
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            margin: 6px 0;
+        }
+        .input-grid div {
+            text-align: center;
+        }
+        .input-grid div .label {
+            font-size: 10px;
+            color: #888;
+        }
+        .input-grid input {
+            width: 100%;
+            padding: 10px 2px;
+            border-radius: 8px;
+            border: 1px solid #2a3140;
+            background: #1a1f2a;
+            color: #e0e0e0;
+            text-align: center;
+            font-size: 18px;
+            outline: none;
+        }
+        .input-grid input:focus {
+            border-color: #f7931a;
+            box-shadow: 0 0 0 2px rgba(247, 147, 26, 0.3);
+        }
+
+        .input-row-custom {
+            display: flex;
+            gap: 10px;
+            margin: 6px 0;
+        }
+        .input-row-custom .field {
+            flex: 1;
+        }
+        .input-row-custom .field label {
+            font-size: 11px;
+            color: #888;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .input-row-custom .field input {
+            width: 100%;
+            padding: 12px 10px;
+            border-radius: 12px;
+            border: 1px solid #2a3140;
+            background: #1a1f2a;
+            color: #e0e0e0;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+        }
+        .input-row-custom .field input:focus {
+            border-color: #f7931a;
+            box-shadow: 0 0 0 2px rgba(247, 147, 26, 0.3);
+        }
+
+        .total-display-custom {
+            background: #1a1f2a;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 6px 0;
+            border: 1px solid #2a3140;
+        }
+        .total-display-custom .label {
+            font-size: 11px;
+            color: #888;
+        }
+        .total-display-custom .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f7931a;
+        }
+
+        .match-name-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #2a3140;
+            background: #1a1f2a;
+            color: #e0e0e0;
+            font-size: 14px;
+            margin: 2px 0 4px 0;
+            outline: none;
+        }
+        .match-name-input:focus {
+            border-color: #f7931a;
+            box-shadow: 0 0 0 2px rgba(247, 147, 26, 0.3);
+        }
+        .match-name-input::placeholder {
+            color: #555;
+        }
+
+        /* ===== СТИЛИ ДЛЯ УЛУЧШЕНИЙ ФОР ===== */
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 3px;
+            margin: 8px 0;
+        }
+        .heatmap-cell {
+            padding: 6px 2px;
+            text-align: center;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .heatmap-cell.green {
+            background: #1a3a1a;
+            color: #2ecc71;
+        }
+        .heatmap-cell.yellow {
+            background: #3a3a1a;
+            color: #f1c40f;
+        }
+        .heatmap-cell.red {
+            background: #3a1a1a;
+            color: #e74c3c;
+        }
+        .heatmap-cell.empty {
+            background: #1a1f2a;
+            color: #444;
+        }
+
+        .corridor-box {
+            background: #1a1f2a;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border-left: 6px solid #f7931a;
+            margin: 6px 0;
+        }
+        .corridor-box.safe {
+            border-left-color: #2ecc71;
+        }
+        .corridor-box.warning {
+            border-left-color: #f1c40f;
+        }
+        .corridor-box.danger {
+            border-left-color: #e74c3c;
+        }
+        .corridor-box .corridor-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #f7931a;
+        }
+        .corridor-box .corridor-status {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .inversion-box {
+            background: #1a2a1a;
+            padding: 14px 16px;
+            border-radius: 14px;
+            margin: 6px 0;
+            border-left: 6px solid #f7931a;
+        }
+        .inversion-box .main-line {
+            text-decoration: line-through;
+            color: #e74c3c;
+            font-size: 16px;
+        }
+        .inversion-box .inverted-line {
+            color: #2ecc71;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        .inversion-box .inversion-reason {
+            font-size: 13px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .f-vs-total {
+            background: #1a1f2a;
+            padding: 14px 16px;
+            border-radius: 14px;
+            margin: 6px 0;
+            border-left: 6px solid #9b59b6;
+        }
+        .f-vs-total .ratio-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #9b59b6;
+        }
+        .f-vs-total .ratio-status {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .opponent-stats {
+            background: #1a1f2a;
+            padding: 14px 16px;
+            border-radius: 14px;
+            margin: 6px 0;
+            border-left: 6px solid #3498db;
+        }
+        .opponent-stats .opponent-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 6px;
+        }
+        .opponent-stats .opponent-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #2a3140;
+        }
+        .opponent-stats .opponent-row:last-child {
+            border-bottom: none;
+        }
+
+        .dynamic-correction {
+            background: #1a1f2a;
+            padding: 14px 16px;
+            border-radius: 14px;
+            margin: 6px 0;
+            border-left: 6px solid #f39c12;
+        }
+        .dynamic-correction .correction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #2a3140;
+        }
+        .dynamic-correction .correction-item:last-child {
+            border-bottom: none;
+        }
+        .dynamic-correction .correction-total {
+            font-size: 18px;
+            font-weight: 700;
+            color: #f7931a;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        /* ===== ОСТАЛЬНЫЕ СТИЛИ ===== */
+        .bk-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: #1a1f2a;
+            padding: 8px 14px;
+            border-radius: 14px;
+            margin: 2px 0 6px 0;
+        }
+        .bk-row label {
+            font-size: 12px;
+            color: #888;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .bk-row input {
+            flex: 1;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid #2a3140;
+            background: #1a1f2a;
+            color: #e0e0e0;
+            font-size: 16px;
+            text-align: center;
+            min-width: 60px;
+            outline: none;
+        }
+        .bk-row input:focus {
+            border-color: #f7931a;
+            box-shadow: 0 0 0 2px rgba(247, 147, 26, 0.3);
+        }
+        .bk-row .bk-comment {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .bk-row .bk-comment.green {
+            background: #1a3a1a;
+            color: #2ecc71;
+        }
+        .bk-row .bk-comment.red {
+            background: #3a1a1a;
+            color: #e74c3c;
+        }
+        .bk-row .bk-comment.yellow {
+            background: #3a3a1a;
+            color: #f1c40f;
+        }
+
+        .calc-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            background: #f7931a;
+            color: #000;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 6px 0;
+            transition: 0.15s;
+        }
+        .calc-btn:active {
+            transform: scale(0.97);
+        }
+        .calc-btn.calculated {
+            background: #2ecc71;
+            color: #000;
+        }
+        .calc-btn.error {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            border: none;
+            background: #f7931a;
+            color: #000;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 4px 0;
+            transition: 0.15s;
+        }
+        .save-btn:active {
+            transform: scale(0.97);
+        }
+        .save-btn.disabled {
+            background: #2a3140;
+            color: #555;
+            cursor: not-allowed;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2px 0 6px 0;
+        }
+        .history-header h2 {
+            font-size: 18px;
+            color: #f7931a;
+        }
+        .history-header .back-btn {
+            background: none;
+            border: none;
+            color: #f7931a;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+        .history-header .clear-btn {
+            background: #5a1a1a;
+            color: #ff8a8a;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .history-filters {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 4px 0 10px 0;
+        }
+        .history-filters button {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid #2a3140;
+            background: transparent;
+            color: #aaa;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .history-filters button.active {
+            background: #f7931a;
+            color: #000;
+            border-color: #f7931a;
+        }
+        .history-filters button:active {
+            transform: scale(0.95);
+        }
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-bottom: 12px;
+        }
+        .history-item {
+            background: #1a1f2a;
+            padding: 10px 14px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .history-item:active {
+            background: #2a3140;
+            transform: scale(0.99);
+        }
+        .history-item .left {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .history-item .left .date {
+            color: #888;
+            font-size: 11px;
+        }
+        .history-item .right {
+            text-align: right;
+            font-weight: 600;
+        }
+        .history-item .right .win {
+            color: #2ecc71;
+        }
+        .history-item .right .loss {
+            color: #e74c3c;
+        }
+        .history-item .right .pending {
+            color: #f1c40f;
+        }
+        .history-item .tag {
+            background: #2a3140;
+            padding: 1px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            color: #aaa;
+            margin-left: 6px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin: 6px 0;
+        }
+        .stats-card {
+            background: #1a1f2a;
+            padding: 12px;
+            border-radius: 14px;
+            text-align: center;
+        }
+        .stats-card .num {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f7931a;
+        }
+        .stats-card .label {
+            font-size: 11px;
+            color: #888;
+        }
+        .stats-card.full {
+            grid-column: span 2;
+        }
+
+        .chart-container {
+            background: #1a1f2a;
+            padding: 12px;
+            border-radius: 14px;
+            margin: 6px 0;
+        }
+        .chart-container .chart-title {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 6px;
+        }
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 50px;
+        }
+        .chart-bars .bar {
+            flex: 1;
+            min-width: 6px;
+            border-radius: 3px 3px 0 0;
+            background: #f7931a;
+        }
+        .chart-bars .bar.loss {
+            background: #e74c3c;
+        }
+
+        .insights-box {
+            background: #1a1f2a;
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin: 4px 0 6px 0;
+            border-left: 6px solid #f7931a;
+        }
+        .insights-box .insights-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f7931a;
+            margin-bottom: 6px;
+        }
+        .insights-box .insight-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #2a3140;
+        }
+        .insights-box .insight-item:last-child {
+            border-bottom: none;
+        }
+        .insights-box .insight-item .icon {
+            font-size: 16px;
+            min-width: 24px;
+        }
+        .insights-box .insight-item .text .highlight {
+            color: #f7931a;
+            font-weight: 600;
+        }
+        .insights-box .insight-item .text .danger {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        .insights-box .insight-item .text .success {
+            color: #2ecc71;
+            font-weight: 600;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .history-actions button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 12px;
+            border: none;
+            background: #2a3140;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .history-actions button:active {
+            transform: scale(0.97);
+        }
+
+        .settings-header {
+            display: flex;
+            align-items: center;
+            margin: 2px 0 10px 0;
+        }
+        .settings-header .back-btn {
+            background: none;
+            border: none;
+            color: #f7931a;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0 4px;
+            margin-right: 8px;
+        }
+        .settings-header h2 {
+            font-size: 18px;
+            color: #f7931a;
+        }
+        .settings-card {
+            background: #1a1f2a;
+            padding: 14px 16px;
+            border-radius: 14px;
+            margin: 6px 0;
+        }
+        .settings-card .setting-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+        .settings-card .setting-row:last-child {
+            margin-bottom: 0;
+        }
+        .settings-card .setting-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f7931a;
+        }
+        .settings-card .setting-desc {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.4;
+        }
+        .settings-card input,
+        .settings-card select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #2a3140;
+            background: #1a1f2a;
+            color: #e0e0e0;
+            font-size: 15px;
+            margin-top: 4px;
+            outline: none;
+        }
+        .settings-card input:focus,
+        .settings-card select:focus {
+            border-color: #f7931a;
+            box-shadow: 0 0 0 2px rgba(247, 147, 26, 0.3);
+        }
+        .settings-card input[type="range"] {
+            padding: 0;
+            background: transparent;
+            accent-color: #f7931a;
+            border: none;
+        }
+        .settings-card .range-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .settings-card .range-row input {
+            flex: 1;
+        }
+        .settings-card .range-row span {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f7931a;
+            min-width: 50px;
+            text-align: right;
+        }
+        .settings-card .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .settings-card .toggle-row label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .settings-card .toggle-row select {
+            width: auto;
+            min-width: 100px;
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+        .settings-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .settings-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .settings-actions button:active {
+            transform: scale(0.97);
+        }
+        .settings-actions .save-btn-setting {
+            background: #f7931a;
+            color: #000;
+        }
+        .settings-actions .reset-btn-setting {
+            background: #2a3140;
+            color: #fff;
+        }
+
+        .swipe-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 6px 0 10px 0;
+            background: #0b0e14;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 5;
+        }
+        .swipe-indicator .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2a3140;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .swipe-indicator .dot.active {
+            background: #f7931a;
+            width: 24px;
+            border-radius: 6px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal-box {
+            background: #1a1f2a;
+            padding: 24px;
+            border-radius: 24px;
+            max-width: 360px;
+            width: 100%;
+        }
+        .modal-box h3 {
+            color: #f7931a;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .modal-box label {
+            font-size: 13px;
+            color: #aaa;
+            display: block;
+            margin: 8px 0 2px 0;
+        }
+        .modal-box select,
+        .modal-box input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #2a3140;
+            background: #1a1f2a;
+            color: #e0e0e0;
+            font-size: 15px;
+            outline: none;
+        }
+        .modal-box select:focus,
+        .modal-box input:focus {
+            border-color: #f7931a;
+            box-shadow: 0 0 0 2px rgba(247, 147, 26, 0.3);
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .modal-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .modal-actions button:active {
+            transform: scale(0.97);
+        }
+        .modal-actions .save {
+            background: #f7931a;
+            color: #000;
+        }
+        .modal-actions .cancel {
+            background: #2a3140;
+            color: #fff;
+        }
+
+        .checklist-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+        .checklist-overlay.show {
+            display: flex;
+        }
+        .checklist-modal {
+            background: #1a1f2a;
+            padding: 24px;
+            border-radius: 24px;
+            max-width: 420px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .checklist-modal h3 {
+            color: #f7931a;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .checklist-modal .subtitle {
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #2a3140;
+        }
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+        .checklist-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            margin-top: 2px;
+            accent-color: #f7931a;
+            cursor: pointer;
+        }
+        .checklist-item .item-text {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .checklist-item .item-text .highlight {
+            color: #f7931a;
+            font-weight: 600;
+        }
+        .checklist-item .item-text .danger {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        .checklist-item .item-text .success {
+            color: #2ecc71;
+            font-weight: 600;
+        }
+        .checklist-summary {
+            background: #1a2a1a;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin: 12px 0;
+            border-left: 6px solid #2ecc71;
+        }
+        .checklist-summary.warning {
+            background: #2a2a1a;
+            border-left-color: #f1c40f;
+        }
+        .checklist-summary.danger {
+            background: #2a1a1a;
+            border-left-color: #e74c3c;
+        }
+        .checklist-summary .summary-label {
+            font-size: 12px;
+            color: #888;
+        }
+        .checklist-summary .summary-value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .checklist-summary .summary-value.green {
+            color: #2ecc71;
+        }
+        .checklist-summary .summary-value.yellow {
+            color: #f1c40f;
+        }
+        .checklist-summary .summary-value.red {
+            color: #e74c3c;
+        }
+        .checklist-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .checklist-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .checklist-actions button:active {
+            transform: scale(0.97);
+        }
+        .checklist-actions .btn-confirm {
+            background: #f7931a;
+            color: #000;
+        }
+        .checklist-actions .btn-confirm:disabled {
+            background: #2a3140;
+            color: #555;
+            cursor: not-allowed;
+        }
+        .checklist-actions .btn-skip {
+            background: #2a3140;
+            color: #fff;
+        }
+
+        .analysis-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            padding: 20px;
+        }
+        .analysis-overlay.show {
+            display: flex;
+        }
+        .analysis-modal {
+            background: #1a1f2a;
+            padding: 24px;
+            border-radius: 24px;
+            max-width: 420px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .analysis-modal h3 {
+            color: #e74c3c;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .analysis-modal .subtitle {
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .analysis-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #2a3140;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .analysis-item:last-child {
+            border-bottom: none;
+        }
+        .analysis-item .icon {
+            font-size: 20px;
+            min-width: 30px;
+            text-align: center;
+        }
+        .analysis-item .text .highlight {
+            color: #f7931a;
+            font-weight: 600;
+        }
+        .analysis-item .text .danger {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        .analysis-item .text .success {
+            color: #2ecc71;
+            font-weight: 600;
+        }
+        .analysis-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .analysis-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .analysis-actions button:active {
+            transform: scale(0.97);
+        }
+        .analysis-actions .btn-ok {
+            background: #f7931a;
+            color: #000;
+        }
+
+        .f-mode-toggle {
+            display: flex;
+            gap: 8px;
+            margin: 4px 0 10px 0;
+        }
+        .f-mode-toggle button {
+            flex: 1;
+            padding: 10px 0;
+            border-radius: 14px;
+            border: 1px solid #2a3140;
+            background: #1a1f2a;
+            color: #aaa;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .f-mode-toggle button.active {
+            background: #f7931a;
+            color: #000;
+            border-color: #f7931a;
+        }
+
+        .f-card {
+            background: #1a1f2a;
+            border: 1px solid #2a3140;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin: 6px 0;
+        }
+        .f-card .f-title {
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .f-card .f-title .badge {
+            font-size: 10px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            background: #2a3140;
+            border: 1px solid #2a3140;
+        }
+
+        .f-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid #2a3140;
+            font-size: 14px;
+        }
+        .f-row:last-child {
+            border-bottom: none;
+        }
+        .f-row .label {
+            color: #888;
+        }
+        .f-row .value {
+            font-weight: 600;
+        }
+        .f-row .value.green {
+            color: #2ecc71;
+        }
+        .f-row .value.red {
+            color: #e74c3c;
+        }
+        .f-row .value.yellow {
+            color: #f1c40f;
+        }
+
+        .f-comparison {
+            margin-top: 6px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border-left: 4px solid #2ecc71;
+            background: #1a1f2a;
+        }
+        .f-comparison.warning {
+            border-left-color: #f1c40f;
+        }
+        .f-comparison.danger {
+            border-left-color: #e74c3c;
+        }
+
+        .perfect-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 12px;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+        .perfect-grid .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 0;
+            border-bottom: 1px solid #2a3140;
+        }
+        .perfect-grid .item .label {
+            color: #888;
+        }
+        .perfect-grid .item .val {
+            font-weight: 600;
+            color: #f7931a;
+        }
+        .perfect-grid .item .val.ok {
+            color: #2ecc71;
+        }
+        .perfect-grid .item .val.no {
+            color: #e74c3c;
+        }
+
+        .perfect-result {
+            margin-top: 8px;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 16px;
+            border: 2px solid #2a3140;
+        }
+        .perfect-result.ok {
+            background: #1a3a1a;
+            color: #2ecc71;
+            border-color: #2ecc71;
+        }
+        .perfect-result.no {
+            background: #2a1a1a;
+            color: #e74c3c;
+            border-color: #e74c3c;
+        }
+        .perfect-result.wait {
+            background: #2a2a1a;
+            color: #f1c40f;
+            border-color: #f1c40f;
+        }
+
+        .scenario-box {
+            background: #1a1f2a;
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin: 4px 0 6px 0;
+            border-left: 6px solid #f7931a;
+        }
+        .scenario-box .scenario-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f7931a;
+            margin-bottom: 6px;
+        }
+        .scenario-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid #2a3140;
+            font-size: 13px;
+        }
+        .scenario-item:last-child {
+            border-bottom: none;
+        }
+        .scenario-item .scenario-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .scenario-item .scenario-value {
+            font-weight: 600;
+        }
+        .scenario-item .scenario-value.green {
+            color: #2ecc71;
+        }
+        .scenario-item .scenario-value.red {
+            color: #e74c3c;
+        }
+        .scenario-item .scenario-value.yellow {
+            color: #f1c40f;
+        }
+        .scenario-verdict {
+            margin-top: 8px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            background: #1a2a1a;
+            border-left: 6px solid #2ecc71;
+        }
+        .scenario-verdict.warning {
+            background: #2a2a1a;
+            border-left-color: #f1c40f;
+        }
+        .scenario-verdict.danger {
+            background: #2a1a1a;
+            border-left-color: #e74c3c;
+        }
+
+        .virtual-bk-box {
+            background: #1a1f2a;
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin: 4px 0 6px 0;
+            border-left: 6px solid #f7931a;
+        }
+        .virtual-bk-box .bk-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f7931a;
+            margin-bottom: 6px;
+        }
+        .virtual-bk-box .bk-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #2a3140;
+            background: transparent !important;
+        }
+        .virtual-bk-box .bk-row:last-child {
+            border-bottom: none;
+        }
+        .virtual-bk-box .bk-row .label {
+            color: #888;
+        }
+        .virtual-bk-box .bk-row .value {
+            font-weight: 600;
+        }
+        .virtual-bk-box .bk-row .value.green {
+            color: #2ecc71;
+        }
+        .virtual-bk-box .bk-row .value.red {
+            color: #e74c3c;
+        }
+        .virtual-bk-box .bk-row .value.yellow {
+            color: #f1c40f;
+        }
+        .virtual-bk-box .bk-comparison {
+            background: #1a2a1a;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-top: 6px;
+            border-left: 6px solid #2ecc71;
+        }
+        .virtual-bk-box .bk-comparison.warning {
+            background: #2a2a1a;
+            border-left-color: #f1c40f;
+        }
+        .virtual-bk-box .bk-comparison.danger {
+            background: #2a1a1a;
+            border-left-color: #e74c3c;
+        }
+        .virtual-bk-box .bk-comparison .comp-text {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .virtual-bk-box .bk-comparison .comp-text .highlight {
+            color: #f7931a;
+        }
+
+        .perfect-box {
+            background: #1a2a1a;
+            padding: 14px 16px;
+            border-radius: 16px;
+            margin: 6px 0;
+            border-left: 6px solid #2ecc71;
+        }
+        .perfect-box .perfect-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .perfect-box .perfect-header .title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2ecc71;
+        }
+        .perfect-box .perfect-header .status {
+            font-size: 13px;
+            color: #888;
+        }
+        .perfect-box .perfect-header .status.ok {
+            color: #2ecc71;
+        }
+        .perfect-box .perfect-header .status.no {
+            color: #e74c3c;
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 14px 24px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 15px;
+            z-index: 500;
+            max-width: 90%;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+            background: #1a2a3a;
+            color: #f7931a;
+            border: 1px solid #f7931a;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        .toast-notification.success {
+            background: #1a3a1a;
+            color: #2ecc71;
+            border-color: #2ecc71;
+        }
+        .toast-notification.error {
+            background: #3a1a1a;
+            color: #e74c3c;
+            border-color: #e74c3c;
+        }
+        .toast-notification.info {
+            background: #1a2a3a;
+            color: #f7931a;
+            border-color: #f7931a;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        .text-muted {
+            color: #555;
+        }
+        .text-center {
+            text-align: center;
+        }
+
+        @media (max-width: 420px) {
+            .input-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .heatmap-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            .f-mode-toggle button {
+                font-size: 12px;
+                padding: 8px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="app-wrapper">
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>🧠 Форы PRO</h1>
+            <div class="header-actions">
+                <button class="theme-btn" onclick="App.toggleTheme()" id="themeBtn">🌙</button>
+                <button onclick="App.exportFData()" title="Экспорт">📤</button>
+                <button onclick="App.resetAllData()" title="Сбросить все данные" style="color:#e74c3c;">🔄</button>
+            </div>
+        </div>
+
+        <!-- ===== ЭКРАНЫ ===== -->
+        <div class="screens-container" id="screensContainer">
+            <!-- ЭКРАН 0: ФОРЫ -->
+            <div class="screen" id="screenStats">
+                <!-- ===== ПОЛЯ ВВОДА ===== -->
+                <div style="margin-bottom:6px;">
+                    <div style="font-size:14px;font-weight:700;color:#f7931a;margin-bottom:4px;">📊 Введите данные по четвертям</div>
+                    <div class="input-grid">
+                        <div><div class="label">0–2</div><input type="number" id="s0" placeholder="0" min="0" max="99" /></div>
+                        <div><div class="label">2–4</div><input type="number" id="s2" placeholder="0" min="0" max="99" /></div>
+                        <div><div class="label">4–6</div><input type="number" id="s4" placeholder="0" min="0" max="99" /></div>
+                        <div><div class="label">6–8</div><input type="number" id="s6" placeholder="0" min="0" max="99" /></div>
+                        <div><div class="label">8–10</div><input type="number" id="s8" placeholder="0" min="0" max="99" /></div>
+                    </div>
+
+                    <div class="input-row-custom">
+                        <div class="field">
+                            <label>⚖️ Разница в счете</label>
+                            <input type="number" id="diff" placeholder="0" min="0" max="99" />
+                        </div>
+                        <div class="field">
+                            <label>🏀 Название матча</label>
+                            <input type="text" id="matchName" placeholder="Команда 1 - Команда 2" />
+                        </div>
+                    </div>
+
+                    <div class="total-display-custom">
+                        <div class="label">📈 Сумма очков</div>
+                        <div class="value" id="totalScoreDisplay">0</div>
+                    </div>
+                </div>
+
+                <!-- ===== КНОПКА РАССЧИТАТЬ ===== -->
+                <button class="calc-btn" onclick="App.handleCalculate()">⚡ Рассчитать</button>
+
+                <!-- ===== ОСНОВНАЯ ФОРА ===== -->
+                <div class="f-card" style="border-left:6px solid #f7931a;margin-top:6px;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                        <div style="text-align:center;">
+                            <div style="font-size:10px;color:#888;">📊 Ожидаемая фора</div>
+                            <div style="font-size:22px;font-weight:700;color:#f7931a;" id="currentF1">--</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:10px;color:#888;">📈 Линия БК</div>
+                            <div style="font-size:22px;font-weight:700;color:#f7931a;" id="currentF2">--</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:10px;color:#888;">🔍 Разница</div>
+                            <div style="font-size:22px;font-weight:700;color:#f7931a;" id="currentF3">--</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:8px;padding:8px 12px;border-radius:10px;text-align:center;font-weight:600;font-size:15px;background:#1a2a1a;border-left:6px solid #2ecc71;" id="currentFAdvice">
+                        ⏳ Введите данные для расчёта форы
+                    </div>
+                </div>
+
+                <!-- ===== ЛИНИЯ БК ===== -->
+                <div class="bk-row">
+                    <label>📈 Линия БК (фора):</label>
+                    <input type="number" id="bkLineFInput" placeholder="-3.5" step="0.5" />
+                    <span class="bk-comment" id="bkCommentF">—</span>
+                </div>
+
+                <!-- ===== УЛУЧШЕНИЕ 1: ИНВЕРСИЯ ФОРЫ ===== -->
+                <div class="inversion-box" id="inversionBoxF" style="display:none;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-size:14px;font-weight:700;color:#f7931a;">🔄 ИНВЕРСИЯ ФОРЫ</span>
+                        <span id="inversionStatus" style="font-size:12px;color:#2ecc71;">✅ Активна</span>
+                    </div>
+                    <div style="margin-top:6px;">
+                        <div class="main-line" id="invMainF">❌ Основная: -3.5</div>
+                        <div class="inverted-line" id="invInvertedF">✅ Обратная: +3.5</div>
+                        <div class="inversion-reason" id="invReasonF">Низкая эффективность (40% побед)</div>
+                    </div>
+                    <div style="margin-top:6px;padding:6px 10px;background:#1a2a1a;border-radius:8px;font-size:13px;color:#888;">
+                        📊 Сравнение: <span id="invCompareF">-3.5: 2/5 (40%) | +3.5: 4/5 (80%)</span>
+                    </div>
+                </div>
+
+                <!-- ===== УЛУЧШЕНИЕ 2: ТЕПЛОВАЯ КАРТА ===== -->
+                <div class="f-card" style="border-left:6px solid #e67e22;">
+                    <div class="f-title">📊 ТЕПЛОВАЯ КАРТА ФОР</div>
+                    <div class="heatmap-grid" id="heatmapGrid">
+                        <div class="heatmap-cell empty">-10</div>
+                        <div class="heatmap-cell empty">-8</div>
+                        <div class="heatmap-cell empty">-6</div>
+                        <div class="heatmap-cell empty">-4</div>
+                        <div class="heatmap-cell empty">-2</div>
+                        <div class="heatmap-cell empty">0</div>
+                        <div class="heatmap-cell empty">+2</div>
+                        <div class="heatmap-cell empty">+4</div>
+                        <div class="heatmap-cell empty">+6</div>
+                        <div class="heatmap-cell empty">+8</div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:4px;">
+                        <span>🟢 >70%</span>
+                        <span>🟡 40-70%</span>
+                        <span>🔴 <40%</span>
+                        <span>⬜ Нет данных</span>
+                    </div>
+                    <div style="margin-top:6px;font-size:13px;color:#888;" id="heatmapStats">
+                        📈 Лучший диапазон: <span id="bestRange" style="color:#2ecc71;font-weight:700;">—</span>
+                    </div>
+                </div>
+
+                <!-- ===== УЛУЧШЕНИЕ 3: ЦЕЛЕВОЙ КОРИДОР ===== -->
+                <div class="corridor-box" id="corridorBox">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-size:14px;font-weight:700;color:#f7931a;">🎯 ЦЕЛЕВОЙ КОРИДОР</span>
+                        <span class="corridor-status" id="corridorStatus">⏳</span>
+                    </div>
+                    <div style="margin-top:4px;">
+                        <div>Фора: <span class="corridor-value" id="corridorF">--</span></div>
+                        <div style="font-size:13px;color:#888;margin-top:2px;">
+                            Минимальная победа: <span id="corridorMin">--</span> | 
+                            Максимальная: <span id="corridorMax">--</span>
+                        </div>
+                        <div style="font-size:13px;color:#888;margin-top:2px;">
+                            Запас: <span id="corridorMargin">--</span> | 
+                            Вероятность: <span id="corridorProb">--</span>
+                        </div>
+                        <div style="margin-top:6px;padding:6px 10px;background:#1a2a1a;border-radius:8px;font-size:13px;" id="corridorRecommendation">
+                            ⏳ Введите данные
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== УЛУЧШЕНИЕ 4: СВЯЗЬ ФОРЫ С ТОТАЛОМ ===== -->
+                <div class="f-vs-total" id="fVsTotal">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-size:14px;font-weight:700;color:#9b59b6;">📊 ФОРА vs ТОТАЛ</span>
+                        <span class="ratio-status" id="fVsTotalStatus">⏳</span>
+                    </div>
+                    <div style="margin-top:4px;">
+                        <div>Соотношение: <span class="ratio-value" id="fVsTotalRatio">--</span></div>
+                        <div style="font-size:13px;color:#888;margin-top:2px;">
+                            Среднее по лиге: <span id="fVsTotalAvg">3.8%</span>
+                        </div>
+                        <div style="margin-top:6px;padding:6px 10px;background:#1a2a3a;border-radius:8px;font-size:13px;" id="fVsTotalRecommendation">
+                            ⏳ Введите данные
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== УЛУЧШЕНИЕ 5: ДИНАМИЧЕСКАЯ КОРРЕКТИРОВКА ===== -->
+                <div class="dynamic-correction" id="dynamicCorrection">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-size:14px;font-weight:700;color:#f39c12;">🎯 ДИНАМИЧЕСКАЯ КОРРЕКТИРОВКА</span>
+                        <span id="dcStatus" style="font-size:12px;color:#f39c12;">⏳</span>
+                    </div>
+                    <div style="margin-top:4px;">
+                        <div style="font-size:13px;color:#888;">Базовая фора: <span id="dcBase" style="color:#f7931a;font-weight:700;">--</span></div>
+                        <div id="dcDetails" style="margin-top:4px;">
+                            <div class="correction-item"><span>Нет корректировок</span><span style="color:#888;">0</span></div>
+                        </div>
+                        <div class="correction-total" id="dcTotal">Рекомендуемая: --</div>
+                    </div>
+                </div>
+
+                <!-- ===== УЛУЧШЕНИЕ 6: СТАТИСТИКА ПО СОПЕРНИКАМ ===== -->
+                <div class="opponent-stats" id="opponentStats">
+                    <div class="opponent-title">🏀 СТАТИСТИКА СОПЕРНИКОВ</div>
+                    <div id="opponentContent">
+                        <div style="padding:8px 0;text-align:center;color:#888;font-size:13px;">
+                            ⏳ Введите название команды в поле "Название матча"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== ВИРТУАЛЬНЫЙ БУКМЕКЕР ===== -->
+                <div class="virtual-bk-box" id="virtualBkBoxF" style="border-left-color:#2ecc71;">
+                    <div class="bk-title">🧠 Виртуальный букмекер (Фора)</div>
+                    <div class="bk-row"><span class="label">📊 Наша линия (фора):</span><span class="value" id="ourLineF">--</span></div>
+                    <div class="bk-row"><span class="label">📈 Линия БК (фора):</span><span class="value" id="bkLineDisplayF">--</span></div>
+                    <div class="bk-row"><span class="label">🔍 Разница:</span><span class="value" id="bkDiffDisplayF">--</span></div>
+                    <div class="bk-row"><span class="label">📊 Маржа БК:</span><span class="value" id="bkMarginDisplayF">--</span></div>
+                    <div class="bk-row"><span class="label">🎯 Индекс ошибки:</span><span class="value" id="bkErrorDisplayF">--</span></div>
+                    <div class="bk-comparison" id="bkComparisonF"><div class="comp-text">⏳ Введите линию БК для сравнения</div></div>
+                </div>
+
+                <!-- ===== СЦЕНАРНЫЙ АНАЛИЗ ===== -->
+                <div class="scenario-box" id="scenarioBoxF" style="border-left-color:#2ecc71;">
+                    <div class="scenario-title">🔮 Сценарный анализ (Фора)</div>
+                    <div class="scenario-item"><span class="scenario-label">🔵 Оптимистичный (+20%)</span><span class="scenario-value green" id="scenarioFOptimistic">--</span></div>
+                    <div class="scenario-item"><span class="scenario-label">🟢 Базовый</span><span class="scenario-value yellow" id="scenarioFBase">--</span></div>
+                    <div class="scenario-item"><span class="scenario-label">🔴 Пессимистичный (-20%)</span><span class="scenario-value red" id="scenarioFPessimistic">--</span></div>
+                    <div class="scenario-verdict" id="scenarioFVerdict">⏳ Введите данные для анализа</div>
+                </div>
+
+                <!-- ===== РЕЖИМ 100% ===== -->
+                <div class="perfect-box" id="perfectBoxF" style="border-left-color:#2ecc71;">
+                    <div class="perfect-header"><span class="title">🎯 РЕЖИМ 100% (Фора)</span><span class="status" id="perfectStatusF">⏳ Проверка...</span></div>
+                    <div class="perfect-grid" id="perfectGridF">
+                        <div class="item"><span class="label">Индекс доверия:</span><span class="val" id="pConfidenceF">--</span></div>
+                        <div class="item"><span class="label">Разница (ожид. - БК):</span><span class="val" id="pDiffF">--</span></div>
+                        <div class="item"><span class="label">Сигнал:</span><span class="val" id="pSignalF">--</span></div>
+                        <div class="item"><span class="label">Ошибка БК:</span><span class="val" id="pBkErrorF">--</span></div>
+                        <div class="item"><span class="label">Сценарии:</span><span class="val" id="pScenarioF">--</span></div>
+                        <div class="item"><span class="label">Разница в счёте:</span><span class="val" id="pDiffScoreF">--</span></div>
+                    </div>
+                    <div class="perfect-result wait" id="perfectResultF">⏳ Проверка условий...</div>
+                </div>
+
+                <!-- ===== ИСТОРИЯ ФОР ===== -->
+                <div style="margin-top:8px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 6px 0;">
+                        <span style="font-size:16px;font-weight:700;color:#f7931a;">📜 История фор</span>
+                        <button onclick="App.clearFHistory()" style="background:#5a1a1a;color:#ff8a8a;border:none;padding:4px 12px;border-radius:16px;font-size:11px;cursor:pointer;">🗑️ Очистить</button>
+                    </div>
+                    <div class="history-filters" id="historyFiltersF">
+                        <button class="active" data-filter="all" onclick="App.setFilterF('all', this)">Все</button>
+                        <button data-filter="plus" onclick="App.setFilterF('plus', this)">➕ Плюсовая</button>
+                        <button data-filter="minus" onclick="App.setFilterF('minus', this)">➖ Минусовая</button>
+                        <button data-filter="win" onclick="App.setFilterF('win', this)">✅</button>
+                        <button data-filter="loss" onclick="App.setFilterF('loss', this)">❌</button>
+                        <button data-filter="pending" onclick="App.setFilterF('pending', this)">⏳</button>
+                    </div>
+                    <div class="history-list" id="historyListF"><div class="text-muted text-center" style="padding:20px 0;">Нет ставок на форы</div></div>
+                </div>
+
+                <!-- ===== СТАТИСТИКА ФОР ===== -->
+                <div style="margin-top:8px;">
+                    <div style="font-size:16px;font-weight:700;color:#f7931a;margin-bottom:6px;">📊 Статистика фор</div>
+                    <div class="stats-grid" id="statsGridF">
+                        <div class="stats-card"><div class="num" id="statTotalF">0</div><div class="label">Всего</div></div>
+                        <div class="stats-card"><div class="num" id="statWinRateF">0%</div><div class="label">% побед</div></div>
+                        <div class="stats-card"><div class="num" id="statBalanceF">0</div><div class="label">Баланс</div></div>
+                        <div class="stats-card"><div class="num" id="statROIF">0%</div><div class="label">ROI</div></div>
+                        <div class="stats-card full"><div class="num" id="statBestF">-</div><div class="label">Лучшая фора</div></div>
+                    </div>
+                </div>
+
+                <!-- ===== ГРАФИК ===== -->
+                <div class="chart-container">
+                    <div class="chart-title">📈 График баланса (форы, последние 20)</div>
+                    <div class="chart-bars" id="chartBarsF"></div>
+                </div>
+
+                <!-- ===== УМНЫЕ ВЫВОДЫ ===== -->
+                <div class="insights-box" id="insightsBoxF" style="border-left-color:#2ecc71;">
+                    <div class="insights-title">🧠 Умные выводы (Форы)</div>
+                    <div id="insightsContentF">
+                        <div class="insight-item"><span class="icon">⏳</span><span class="text">Нет данных для анализа. Сделайте больше ставок на форы.</span></div>
+                    </div>
+                </div>
+
+                <!-- ===== КНОПКИ СОХРАНЕНИЯ ===== -->
+                <button class="save-btn" id="saveBtn" onclick="App.openChecklist()">💾 Сохранить ставку</button>
+
+                <!-- ===== ИСТОРИЯ ДЕЙСТВИЙ ===== -->
+                <div class="history-actions" style="margin-top:8px;">
+                    <button onclick="App.exportFData()">📤 Экспорт фор</button>
+                    <button onclick="document.getElementById('importFileF').click()">📥 Импорт фор</button>
+                    <input type="file" id="importFileF" accept=".json" style="display:none" onchange="App.importFData(event)" />
+                    <button onclick="App.resetFData()" style="background:#3a1a1a;color:#ff8a8a;">🔄 Сбросить</button>
+                </div>
+            </div>
+
+            <!-- ЭКРАН 1: НАСТРОЙКИ -->
+            <div class="screen" id="screenSettings">
+                <div class="settings-header">
+                    <button class="back-btn" onclick="App.goToScreen(0)">‹</button>
+                    <h2>⚙️ Настройки</h2>
+                </div>
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <div class="setting-label">💰 Размер банка</div>
+                        <div class="setting-desc">Общая сумма денег, которую вы готовы использовать для ставок.</div>
+                        <input type="number" id="bankroll" step="100" min="0" placeholder="Например: 10000" />
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-label">🏀 Лига</div>
+                        <div class="setting-desc">Выберите стиль игры для точной настройки алгоритма.</div>
+                        <select id="league">
+                            <option value="women">👩 Женский баскетбол (3.5)</option>
+                            <option value="men">👨 Мужской баскетбол (4.0)</option>
+                            <option value="youth">🧑 Молодёжь (3.2)</option>
+                            <option value="student">🎓 Студенческий (3.8)</option>
+                            <option value="custom">⚙️ Свои настройки</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-label">📊 Базовый темп</div>
+                        <div class="setting-desc">Средняя скорость игры (очков в минуту).</div>
+                        <input type="number" id="baseTempo" step="0.1" min="2.0" max="6.0" />
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-label">🎯 Порог силы сигнала</div>
+                        <div class="setting-desc">Чем выше порог, тем реже будут сигналы.</div>
+                        <div class="range-row">
+                            <input type="range" id="signalThreshold" min="0.5" max="3.0" step="0.1" />
+                            <span id="signalThresholdValue">1.5</span>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-label">🧠 Самообучение</div>
+                        <div class="toggle-row">
+                            <label>Адаптировать под вашу историю</label>
+                            <select id="enableLearning">
+                                <option value="true">✅ Включено</option>
+                                <option value="false">❌ Выключено</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-label">🔄 Авто-обновление</div>
+                        <select id="updateInterval">
+                            <option value="10">10 секунд</option>
+                            <option value="30" selected>30 секунд</option>
+                            <option value="60">60 секунд</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="settings-actions">
+                    <button class="save-btn-setting" onclick="App.saveSettings()">💾 Сохранить настройки</button>
+                    <button class="reset-btn-setting" onclick="App.resetSettings()">🔄 Сбросить по умолчанию</button>
+                </div>
+                <div style="margin-top:8px; font-size:12px; color:#555; text-align:center;" id="settingsStatus"></div>
+            </div>
+        </div>
+
+        <!-- ===== ИНДИКАТОРЫ ===== -->
+        <div class="swipe-indicator">
+            <div class="dot active" data-index="0"></div>
+            <div class="dot" data-index="1"></div>
+        </div>
+
+        <!-- ===== МОДАЛЬНОЕ ОКНО ===== -->
+        <div class="modal-overlay" id="editModal">
+            <div class="modal-box">
+                <h3>✏️ Редактировать</h3>
+                <label>Исход</label>
+                <select id="editOutcome">
+                    <option value="win">✅ Выиграла</option>
+                    <option value="loss">❌ Проиграла</option>
+                    <option value="pending">⏳ Неизвестно</option>
+                </select>
+                <label>Тег</label>
+                <input type="text" id="editTag" placeholder="Тег" />
+                <label>Коэффициент</label>
+                <input type="number" id="editOdds" step="0.01" placeholder="1.85" />
+                <div class="modal-actions">
+                    <button class="save" onclick="App.saveEditF()">💾 Сохранить</button>
+                    <button class="cancel" onclick="App.closeEdit()">❌ Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ЧЕКЛИСТ ===== -->
+        <div class="checklist-overlay" id="checklistOverlay">
+            <div class="checklist-modal">
+                <h3>⚠️ Проверка перед ставкой</h3>
+                <div class="subtitle">Подтвердите все пункты, чтобы сохранить ставку</div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="chk1" onchange="App.updateChecklist()" />
+                    <div class="item-text">✅ Я проверил составы (нет <span class="highlight">травм лидеров</span>)</div>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="chk2" onchange="App.updateChecklist()" />
+                    <div class="item-text">✅ Разница в счёте <span class="highlight" id="chkDiffText">< 20 очков</span></div>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="chk3" onchange="App.updateChecklist()" />
+                    <div class="item-text">✅ Обе команды играют <span class="highlight">основным составом</span></div>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="chk4" onchange="App.updateChecklist()" />
+                    <div class="item-text">✅ Матч не в конце сезона (нет риска <span class="highlight">«сушки»</span>)</div>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="chk5" onchange="App.updateChecklist()" />
+                    <div class="item-text" id="chk5Text">✅ Ставка не превышает <span class="highlight">5% банка</span> (<span id="chk5Percent">--</span>)</div>
+                </div>
+                <div class="checklist-summary" id="checklistSummary">
+                    <div class="summary-label">📊 Индекс доверия</div>
+                    <div class="summary-value green" id="checklistConfidence">--%</div>
+                </div>
+                <div class="checklist-actions">
+                    <button class="btn-confirm" id="checklistConfirm" onclick="App.confirmChecklist()">✅ Подтвердить и сохранить</button>
+                    <button class="btn-skip" onclick="App.closeChecklist()">❌ Пропустить</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== АНАЛИЗ ===== -->
+        <div class="analysis-overlay" id="analysisOverlay">
+            <div class="analysis-modal">
+                <h3>🔍 Анализ проигрыша</h3>
+                <div class="subtitle">Разбор причин, чтобы вы не повторяли ошибок</div>
+                <div id="analysisContent">
+                    <div class="analysis-item"><div class="icon">📊</div><div class="text"><span class="highlight">Темп</span>: <span id="analysisTempo">--</span> (<span id="analysisTempoNorm">норма</span>)</div></div>
+                    <div class="analysis-item"><div class="icon">⚖️</div><div class="text"><span class="highlight">Разница</span>: <span id="analysisDiff">--</span> очков</div></div>
+                    <div class="analysis-item"><div class="icon">📈</div><div class="text"><span class="highlight">Тренд</span>: <span id="analysisTrend">--</span></div></div>
+                    <div class="analysis-item"><div class="icon">🎯</div><div class="text"><span class="highlight">Сигнал</span>: <span id="analysisSignal">--</span></div></div>
+                    <div class="analysis-item"><div class="icon">💡</div><div class="text"><span class="danger">Возможная причина</span>: <span id="analysisReason">--</span></div></div>
+                    <div class="analysis-item"><div class="icon">📌</div><div class="text"><span class="highlight">Рекомендация</span>: <span id="analysisRecommendation">--</span></div></div>
+                </div>
+                <div class="analysis-actions">
+                    <button class="btn-ok" onclick="App.closeAnalysis()">✅ Понятно</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        // ===== ПОЛНАЯ ЛОГИКА ДЛЯ ФОР =====
+        // ================================================================
+
+        const App = (function() {
+            'use strict';
+
+            // ===== СОСТОЯНИЕ =====
+            const state = {
+                betsF: [],
+                settings: {},
+                baseTempo: 3.5,
+                bankroll: 0,
+                currentFilterF: 'all',
+                editIndexF: -1,
+                learningData: {
+                    totalBets: 0,
+                    wins: 0,
+                    losses: 0,
+                    thresholdOffset: 0,
+                    baseOffset: 0
+                }
+            };
+
+            // ===== КОНСТАНТЫ =====
+            const LEAGUE_PRESETS = {
+                women: { base: 3.5, threshold: 1.5 },
+                men: { base: 4.0, threshold: 1.5 },
+                youth: { base: 3.2, threshold: 1.3 },
+                student: { base: 3.8, threshold: 1.4 },
+                custom: { base: 3.5, threshold: 1.5 }
+            };
+
+            const DEFAULT_SETTINGS = {
+                league: 'women',
+                signalThreshold: 1.5,
+                updateInterval: 30,
+                enableLearning: true
+            };
+
+            // ===== ХРАНИЛИЩЕ =====
+            function safeLoad(key, defaultValue) {
+                try {
+                    const data = localStorage.getItem(key);
+                    return data ? JSON.parse(data) : defaultValue;
+                } catch (e) {
+                    return defaultValue;
+                }
+            }
+
+            function safeSave(key, data) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(data));
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            // ===== ИНИЦИАЛИЗАЦИЯ =====
+            function initState() {
+                state.betsF = safeLoad('betsF', []);
+                state.settings = safeLoad('settings', { ...DEFAULT_SETTINGS });
+                state.baseTempo = parseFloat(localStorage.getItem('baseTempo')) || 3.5;
+                state.bankroll = parseFloat(localStorage.getItem('bankroll')) || 0;
+                state.learningData = safeLoad('learningData', {
+                    totalBets: 0,
+                    wins: 0,
+                    losses: 0,
+                    thresholdOffset: 0,
+                    baseOffset: 0
+                });
+            }
+
+            // ===== ВСПОМОГАТЕЛЬНЫЕ =====
+            function $(id) { return document.getElementById(id); }
+
+            function qs(selector) { return document.querySelector(selector); }
+
+            function qsa(selector) { return document.querySelectorAll(selector); }
+
+            function safeNumber(value, fallback = 0) {
+                const num = parseFloat(value);
+                return isNaN(num) ? fallback : num;
+            }
+
+            function getSegmentScores() {
+                const s0 = safeNumber($('s0').value);
+                const s2 = safeNumber($('s2').value);
+                const s4 = safeNumber($('s4').value);
+                const s6 = safeNumber($('s6').value);
+                const s8 = safeNumber($('s8').value);
+                return [s0, s2, s4, s6, s8];
+            }
+
+            function getDiff() {
+                return safeNumber($('diff').value);
+            }
+
+            function getLearningAdjustment() {
+                return {
+                    thresholdOffset: state.learningData.thresholdOffset || 0,
+                    baseOffset: state.learningData.baseOffset || 0
+                };
+            }
+
+            function showToast(message, type = 'info') {
+                const existing = qs('.toast-notification');
+                if (existing) existing.remove();
+                const toast = document.createElement('div');
+                toast.className = 'toast-notification ' + type;
+                toast.textContent = message;
+                document.body.appendChild(toast);
+                setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3000);
+            }
+
+            // ===== ТЕМА =====
+            function toggleTheme() {
+                document.body.classList.toggle('light');
+                $('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
+                safeSave('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+            }
+
+            function loadTheme() {
+                if (safeLoad('theme', 'dark') === 'light') {
+                    document.body.classList.add('light');
+                    $('themeBtn').textContent = '☀️';
+                }
+            }
+
+            // ===== ОСНОВНАЯ ЛОГИКА =====
+            function calculateF() {
+                const segments = getSegmentScores();
+                const totalScore = segments.reduce((a, b) => a + b, 0);
+                const diff = getDiff();
+
+                if (totalScore === 0) {
+                    return { expectedF: 0, diff: diff, confidence: 0, tempo: 0, totalScore: 0 };
+                }
+
+                const tempo = totalScore / 10;
+                const homeTotal = (totalScore + diff) / 2;
+                const awayTotal = (totalScore - diff) / 2;
+                let expectedF = Math.round((homeTotal - awayTotal) / 2);
+
+                if (tempo > 4.0) expectedF += 1;
+                if (tempo < 3.0) expectedF -= 1;
+                if (Math.abs(diff) < 5) expectedF = 0;
+
+                let confidence = 70 + Math.min(Math.abs(expectedF) * 4, 30);
+                if (diff > 25) confidence -= 20;
+                else if (diff > 15) confidence -= 10;
+                if (tempo > 5.0 || tempo < 2.0) confidence -= 10;
+                const learn = getLearningAdjustment();
+                confidence += learn.thresholdOffset * 10;
+
+                return {
+                    expectedF: expectedF,
+                    diff: diff,
+                    confidence: Math.max(0, Math.min(100, Math.round(confidence))),
+                    tempo: tempo,
+                    totalScore: totalScore
+                };
+            }
+
+            // ===== УЛУЧШЕНИЕ 1: ИНВЕРСИЯ =====
+            function calculateInversion(expectedF, bkLineF, history) {
+                const similarBets = history.filter(b =>
+                    Math.abs(b.expectedF - expectedF) < 1.5 &&
+                    (b.outcome === 'win' || b.outcome === 'loss')
+                );
+
+                if (similarBets.length < 3) {
+                    return { active: false, reason: 'Недостаточно данных' };
+                }
+
+                const wins = similarBets.filter(b => b.outcome === 'win').length;
+                const winRate = wins / similarBets.length;
+                const diff = expectedF - bkLineF;
+
+                if (winRate < 0.5 || diff < -2) {
+                    const inverted = winRate < 0.5 ? -expectedF : bkLineF;
+                    const invWins = history.filter(b =>
+                        Math.abs(b.expectedF - inverted) < 1.5 && b.outcome === 'win'
+                    ).length;
+                    const invTotal = history.filter(b =>
+                        Math.abs(b.expectedF - inverted) < 1.5 &&
+                        (b.outcome === 'win' || b.outcome === 'loss')
+                    ).length;
+
+                    return {
+                        active: true,
+                        main: expectedF,
+                        inverted: inverted,
+                        winRate: winRate,
+                        invWinRate: invTotal > 0 ? invWins / invTotal : 0,
+                        reason: winRate < 0.5 ?
+                            `Низкая эффективность (${Math.round(winRate * 100)}%)` :
+                            `БК завысил на ${Math.abs(diff).toFixed(1)} очков`,
+                        recommended: inverted
+                    };
+                }
+
+                return { active: false };
+            }
+
+            // ===== УЛУЧШЕНИЕ 2: ТЕПЛОВАЯ КАРТА =====
+            function generateHeatmap(betsF) {
+                const ranges = {
+                    '-10': { min: -11, max: -9, bets: [] },
+                    '-8': { min: -9, max: -7, bets: [] },
+                    '-6': { min: -7, max: -5, bets: [] },
+                    '-4': { min: -5, max: -3, bets: [] },
+                    '-2': { min: -3, max: -1, bets: [] },
+                    '0': { min: -1, max: 1, bets: [] },
+                    '+2': { min: 1, max: 3, bets: [] },
+                    '+4': { min: 3, max: 5, bets: [] },
+                    '+6': { min: 5, max: 7, bets: [] },
+                    '+8': { min: 7, max: 9, bets: [] }
+                };
+
+                betsF.forEach(bet => {
+                    Object.entries(ranges).forEach(([key, range]) => {
+                        if (bet.expectedF >= range.min && bet.expectedF < range.max) {
+                            range.bets.push(bet);
+                        }
+                    });
+                });
+
+                const result = {};
+                let bestRange = '';
+                let bestRate = 0;
+
+                Object.entries(ranges).forEach(([key, range]) => {
+                    const total = range.bets.length;
+                    if (total === 0) {
+                        result[key] = { total: 0, wins: 0, rate: 0, color: 'empty' };
+                        return;
+                    }
+                    const wins = range.bets.filter(b => b.outcome === 'win').length;
+                    const rate = (wins / total) * 100;
+                    const color = rate >= 70 ? 'green' : (rate >= 40 ? 'yellow' : 'red');
+                    result[key] = { total, wins, rate, color };
+
+                    if (rate > bestRate && total >= 3) {
+                        bestRate = rate;
+                        bestRange = key;
+                    }
+                });
+
+                return { result, bestRange, bestRate };
+            }
+
+            // ===== УЛУЧШЕНИЕ 3: ЦЕЛЕВОЙ КОРИДОР =====
+            function calculateCorridor(expectedF, diff, tempo, history) {
+                if (expectedF === 0) {
+                    return { status: '⏳', recommendation: 'Введите данные' };
+                }
+
+                const minWin = expectedF;
+                const maxWin = Math.round(expectedF * 1.8);
+                const margin = ((diff - expectedF) / Math.abs(expectedF)) * 100;
+
+                const similar = history.filter(b =>
+                    Math.abs(b.expectedF - expectedF) < 1.5 &&
+                    (b.outcome === 'win' || b.outcome === 'loss')
+                );
+
+                let prob = 0;
+                if (similar.length > 0) {
+                    const wins = similar.filter(b => b.outcome === 'win').length;
+                    prob = (wins / similar.length) * 100;
+                }
+
+                let status, recommendation;
+                if (margin > 20) {
+                    status = '🟢 БЕЗОПАСНО';
+                    recommendation = 'Большой запас, можно ставить смело';
+                } else if (margin > 5) {
+                    status = '🟡 УМЕРЕННО';
+                    recommendation = 'Есть запас, но будьте осторожны';
+                } else if (margin > -10) {
+                    status = '🔴 РИСКОВАННО';
+                    recommendation = 'Маленький запас, лучше пропустить';
+                } else {
+                    status = '⛔ КРИТИЧНО';
+                    recommendation = 'Нет запаса, НЕ СТАВИТЬ!';
+                }
+
+                return {
+                    minWin,
+                    maxWin,
+                    margin: margin.toFixed(1) + '%',
+                    probability: prob > 0 ? prob.toFixed(0) + '%' : '--',
+                    status,
+                    recommendation
+                };
+            }
+
+            // ===== УЛУЧШЕНИЕ 4: СВЯЗЬ ФОРЫ С ТОТАЛОМ =====
+            function analyzeFvsTotal(totalScore, expectedF) {
+                if (totalScore === 0 || expectedF === 0) {
+                    return { status: '⏳', recommendation: 'Введите данные' };
+                }
+
+                const ratio = (Math.abs(expectedF) / totalScore) * 100;
+                const leagueAvg = 3.8;
+                const leagueStd = 1.2;
+                const diff = ratio - leagueAvg;
+
+                let status, recommendation;
+                if (Math.abs(diff) < leagueStd) {
+                    status = '🟢 Нормальное соотношение';
+                    recommendation = 'Фора соответствует тоталу';
+                } else if (diff > 0) {
+                    status = '🟡 Фора завышена';
+                    recommendation = 'Ожидайте больше очков от фаворита';
+                } else {
+                    status = '🟡 Фора занижена';
+                    recommendation = 'Ожидайте более равную игру';
+                }
+
+                return {
+                    ratio: ratio.toFixed(1) + '%',
+                    status,
+                    recommendation,
+                    isGood: Math.abs(diff) < leagueStd
+                };
+            }
+
+            // ===== УЛУЧШЕНИЕ 5: ДИНАМИЧЕСКАЯ КОРРЕКТИРОВКА =====
+            function dynamicCorrection(expectedF, factors) {
+                if (expectedF === 0) {
+                    return { original: 0, corrected: 0, details: [], recommended: 0 };
+                }
+
+                let correction = 0;
+                const details = [];
+
+                if (factors.streak >= 3) {
+                    correction += 0.5;
+                    details.push({ text: `Серия (${factors.streak} побед)`, value: '+0.5', color: '#2ecc71' });
+                } else if (factors.streak <= -3) {
+                    correction -= 0.5;
+                    details.push({ text: `Серия (${Math.abs(factors.streak)} поражений)`, value: '-0.5',
+                        color: '#e74c3c' });
+                }
+
+                if (factors.diff > 15) {
+                    correction -= 0.5;
+                    details.push({ text: `Разница (${factors.diff} очков)`, value: '-0.5', color: '#e74c3c' });
+                }
+
+                if (factors.tempo > 4.5) {
+                    correction += 0.5;
+                    details.push({ text: `Темп (${factors.tempo.toFixed(1)})`, value: '+0.5', color: '#2ecc71' });
+                } else if (factors.tempo < 3.0) {
+                    correction -= 0.5;
+                    details.push({ text: `Темп (${factors.tempo.toFixed(1)})`, value: '-0.5', color: '#e74c3c' });
+                }
+
+                if (factors.confidence < 60) {
+                    correction -= 0.5;
+                    details.push({ text: `Уверенность (${factors.confidence}%)`, value: '-0.5', color: '#e74c3c' });
+                } else if (factors.confidence > 80) {
+                    correction += 0.5;
+                    details.push({ text: `Уверенность (${factors.confidence}%)`, value: '+0.5', color: '#2ecc71' });
+                }
+
+                const corrected = Math.round((expectedF + correction) * 2) / 2;
+
+                return {
+                    original: expectedF,
+                    corrected: corrected,
+                    correction: correction,
+                    details: details,
+                    recommended: corrected
+                };
+            }
+
+            // ===== УЛУЧШЕНИЕ 6: СТАТИСТИКА ПО СОПЕРНИКАМ =====
+            function analyzeOpponents(teamName, bets) {
+                if (!teamName || teamName === 'Матч' || teamName === '') {
+                    return { exists: false, message: 'Введите название команды в поле "Название матча"' };
+                }
+
+                const teamBets = bets.filter(b => b.match && b.match.toLowerCase().includes(teamName.toLowerCase()));
+
+                if (teamBets.length === 0) {
+                    return { exists: false, message: `Нет данных по команде "${teamName}"` };
+                }
+
+                const homeGames = teamBets.filter(b => b.match && b.match.includes(' - '));
+                const awayGames = teamBets.filter(b => b.match && !b.match.includes(' - '));
+
+                const analyze = (games, label) => {
+                    if (games.length === 0) return null;
+                    const wins = games.filter(b => b.outcome === 'win').length;
+                    const total = games.length;
+                    const avgF = games.reduce((sum, b) => sum + (b.expectedF || 0), 0) / total;
+                    return {
+                        label,
+                        total,
+                        wins,
+                        rate: (wins / total) * 100,
+                        avgF: avgF
+                    };
+                };
+
+                const home = analyze(homeGames, 'Домашние');
+                const away = analyze(awayGames, 'Выездные');
+                const total = analyze(teamBets, 'Все игры');
+
+                return {
+                    exists: true,
+                    home,
+                    away,
+                    total,
+                    message: `Найдено ${teamBets.length} игр с командой "${teamName}"`
+                };
+            }
+
+            // ===== ОБНОВЛЕНИЕ ВСЕХ БЛОКОВ =====
+            function updateAll() {
+                const result = calculateF();
+                const expectedF = result.expectedF || 0;
+                const diff = result.diff || 0;
+                const confidence = result.confidence || 0;
+                const tempo = result.tempo || 0;
+                const totalScore = result.totalScore || 0;
+
+                const bkLineF = safeNumber($('bkLineFInput')?.value);
+                const hasBk = bkLineF !== 0;
+
+                // Сумма очков
+                $('totalScoreDisplay').textContent = totalScore;
+
+                // Основная фора
+                $('currentF1').textContent = expectedF !== 0 ? (expectedF >= 0 ? '+' : '') + expectedF : '--';
+                $('currentF1').style.color = expectedF !== 0 ? '#f7931a' : '#555';
+
+                if (hasBk) {
+                    $('currentF2').textContent = (bkLineF >= 0 ? '+' : '') + bkLineF;
+                    const diffF = expectedF - bkLineF;
+                    $('currentF3').textContent = (diffF >= 0 ? '+' : '') + diffF.toFixed(1);
+                    $('currentF3').style.color = Math.abs(diffF) > 2 ? '#2ecc71' : '#f1c40f';
+                    const adviceEl = $('currentFAdvice');
+                    if (Math.abs(diffF) > 2) {
+                        const isPlus = diffF > 0;
+                        adviceEl.textContent =
+                            `✅ ${isPlus ? 'БК занизил' : 'БК завысил'} на ${Math.abs(diffF).toFixed(1)} очков. Рекомендуем ФОРА ${isPlus ? (expectedF >= 0 ? '+' : '') + expectedF : (bkLineF >= 0 ? '+' : '') + bkLineF}`;
+                        adviceEl.style.background = '#1a3a1a';
+                        adviceEl.style.borderLeftColor = '#2ecc71';
+                        adviceEl.style.color = '#2ecc71';
+                    } else {
+                        adviceEl.textContent =
+                            `⏳ Линии близки (разница ${diffF.toFixed(1)}), фора не даёт преимущества`;
+                        adviceEl.style.background = '#2a2a1a';
+                        adviceEl.style.borderLeftColor = '#f1c40f';
+                        adviceEl.style.color = '#f1c40f';
+                    }
+                } else {
+                    $('currentF2').textContent = '--';
+                    $('currentF3').textContent = '--';
+                    const adviceEl = $('currentFAdvice');
+                    adviceEl.textContent =
+                        `📊 Ожидаемая фора: ${expectedF !== 0 ? (expectedF >= 0 ? '+' : '') + expectedF : '--'}. Введите линию БК для сравнения.`;
+                    adviceEl.style.background = '#1a2a3a';
+                    adviceEl.style.borderLeftColor = '#f7931a';
+                    adviceEl.style.color = '#f7931a';
+                }
+
+                // УЛУЧШЕНИЕ 1: ИНВЕРСИЯ
+                const inversion = calculateInversion(expectedF, bkLineF, state.betsF);
+                const invBox = $('inversionBoxF');
+                if (inversion.active) {
+                    invBox.style.display = 'block';
+                    $('invMainF').textContent = `❌ Основная: ${(inversion.main >= 0 ? '+' : '') + inversion.main}`;
+                    $('invInvertedF').textContent = `✅ Обратная: ${(inversion.inverted >= 0 ? '+' : '') + inversion.inverted}`;
+                    $('invReasonF').textContent = inversion.reason;
+                    $('invCompareF').textContent =
+                        `${(inversion.main >= 0 ? '+' : '') + inversion.main}: ${Math.round(inversion.winRate * 100)}% | ${(inversion.inverted >= 0 ? '+' : '') + inversion.inverted}: ${Math.round(inversion.invWinRate * 100)}%`;
+                    $('inversionStatus').textContent = '✅ Активна';
+                    $('inversionStatus').style.color = '#2ecc71';
+                } else {
+                    invBox.style.display = 'none';
+                }
+
+                // УЛУЧШЕНИЕ 2: ТЕПЛОВАЯ КАРТА
+                const heatmap = generateHeatmap(state.betsF);
+                const grid = $('heatmapGrid');
+                const keys = ['-10', '-8', '-6', '-4', '-2', '0', '+2', '+4', '+6', '+8'];
+                grid.innerHTML = keys.map(key => {
+                    const data = heatmap.result[key];
+                    if (!data || data.total === 0) {
+                        return `<div class="heatmap-cell empty">${key}</div>`;
+                    }
+                    const label = data.rate >= 70 ? '🟢' : (data.rate >= 40 ? '🟡' : '🔴');
+                    return `<div class="heatmap-cell ${data.color}">${label}</div>`;
+                }).join('');
+
+                if (heatmap.bestRange) {
+                    $('bestRange').textContent =
+                        `${heatmap.bestRange} (${Math.round(heatmap.bestRate)}% побед)`;
+                } else {
+                    $('bestRange').textContent = '— (недостаточно данных)';
+                }
+
+                // УЛУЧШЕНИЕ 3: ЦЕЛЕВОЙ КОРИДОР
+                const corridor = calculateCorridor(expectedF, diff, tempo, state.betsF);
+                $('corridorF').textContent = expectedF !== 0 ? (expectedF >= 0 ? '+' : '') + expectedF : '--';
+                $('corridorMin').textContent = corridor.minWin !== undefined ? (corridor.minWin >= 0 ? '+' : '') + corridor
+                    .minWin : '--';
+                $('corridorMax').textContent = corridor.maxWin !== undefined ? (corridor.maxWin >= 0 ? '+' : '') + corridor
+                    .maxWin : '--';
+                $('corridorMargin').textContent = corridor.margin || '--';
+                $('corridorProb').textContent = corridor.probability || '--';
+                $('corridorStatus').textContent = corridor.status || '⏳';
+                $('corridorRecommendation').textContent = corridor.recommendation || '⏳ Введите данные';
+
+                const corridorBox = $('corridorBox');
+                corridorBox.className = 'corridor-box';
+                if (corridor.status && corridor.status.includes('БЕЗОПАСНО')) corridorBox.classList.add('safe');
+                else if (corridor.status && corridor.status.includes('УМЕРЕННО')) corridorBox.classList.add('warning');
+                else if (corridor.status && corridor.status.includes('РИСКОВАННО')) corridorBox.classList.add('danger');
+                else if (corridor.status && corridor.status.includes('КРИТИЧНО')) corridorBox.classList.add('danger');
+
+                // УЛУЧШЕНИЕ 4: СВЯЗЬ ФОРЫ С ТОТАЛОМ
+                const fVsTotal = analyzeFvsTotal(totalScore, expectedF);
+                $('fVsTotalRatio').textContent = fVsTotal.ratio || '--';
+                $('fVsTotalStatus').textContent = fVsTotal.status || '⏳';
+                $('fVsTotalRecommendation').textContent = fVsTotal.recommendation || '⏳ Введите данные';
+
+                // УЛУЧШЕНИЕ 5: ДИНАМИЧЕСКАЯ КОРРЕКТИРОВКА
+                const completed = state.betsF.filter(b => b.outcome === 'win' || b.outcome === 'loss');
+                let streak = 0;
+                if (completed.length > 0) {
+                    let i = completed.length - 1;
+                    while (i >= 0) {
+                        if (completed[i].outcome === 'win') { streak++;
+                            i--; } else { break; }
+                    }
+                    if (completed[completed.length - 1].outcome === 'loss') streak = 0;
+                }
+
+                const dcFactors = {
+                    streak: streak,
+                    diff: diff,
+                    tempo: tempo,
+                    confidence: confidence
+                };
+
+                const dc = dynamicCorrection(expectedF, dcFactors);
+                $('dcBase').textContent = expectedF !== 0 ? (expectedF >= 0 ? '+' : '') + expectedF : '--';
+
+                const dcDetails = $('dcDetails');
+                if (dc.details.length > 0) {
+                    dcDetails.innerHTML = dc.details.map(d =>
+                        `<div class="correction-item"><span>${d.text}</span><span style="color:${d.color};">${d.value}</span></div>`
+                    ).join('');
+                    $('dcStatus').textContent = '✅ Активна';
+                    $('dcStatus').style.color = '#2ecc71';
+                } else {
+                    dcDetails.innerHTML = '<div style="color:#888;font-size:13px;padding:4px 0;">Нет корректировок</div>';
+                    $('dcStatus').textContent = '⏳ Ожидание';
+                    $('dcStatus').style.color = '#f39c12';
+                }
+
+                $('dcTotal').textContent = `Рекомендуемая: ${dc.recommended !== 0 ? (dc.recommended >= 0 ? '+' : '') + dc.recommended : '--'}`;
+
+                // УЛУЧШЕНИЕ 6: СТАТИСТИКА ПО СОПЕРНИКАМ
+                const teamName = $('matchName').value || '';
+                const opponentData = analyzeOpponents(teamName, state.betsF);
+                const oppContent = $('opponentContent');
+
+                if (!opponentData.exists) {
+                    oppContent.innerHTML =
+                        `<div style="padding:8px 0;text-align:center;color:#888;font-size:13px;">${opponentData.message || 'Введите название команды в поле "Название матча"'}</div>`;
+                } else {
+                    let html =
+                        `<div style="font-size:12px;color:#888;margin-bottom:4px;">${opponentData.message}</div>`;
+                    if (opponentData.home) {
+                        html += `<div class="opponent-row">
+                            <span>🏠 Домашние</span>
+                            <span>${opponentData.home.wins}/${opponentData.home.total} (${Math.round(opponentData.home.rate)}%)</span>
+                        </div>`;
+                    }
+                    if (opponentData.away) {
+                        html += `<div class="opponent-row">
+                            <span>✈️ Выездные</span>
+                            <span>${opponentData.away.wins}/${opponentData.away.total} (${Math.round(opponentData.away.rate)}%)</span>
+                        </div>`;
+                    }
+                    if (opponentData.total) {
+                        html += `<div class="opponent-row" style="font-weight:700;color:#f7931a;">
+                            <span>📊 Всего</span>
+                            <span>${opponentData.total.wins}/${opponentData.total.total} (${Math.round(opponentData.total.rate)}%)</span>
+                        </div>`;
+                    }
+                    oppContent.innerHTML = html;
+                }
+
+                // ВИРТУАЛЬНЫЙ БК
+                updateVirtualBkF(expectedF, bkLineF, hasBk);
+
+                // СЦЕНАРНЫЙ АНАЛИЗ
+                updateScenarioF(expectedF, bkLineF, hasBk);
+
+                // РЕЖИМ 100%
+                updatePerfectF(result, hasBk, bkLineF);
+
+                // ИСТОРИЯ И СТАТИСТИКА
+                renderFHistory();
+                renderFStats();
+                renderFChart();
+                updateFInsights();
+            }
+
+            // ===== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =====
+            function updateVirtualBkF(expectedF, bkLineF, hasBk) {
+                if (expectedF === 0) {
+                    $('ourLineF').textContent = '--';
+                    $('bkLineDisplayF').textContent = '--';
+                    $('bkDiffDisplayF').textContent = '--';
+                    $('bkMarginDisplayF').textContent = '--';
+                    $('bkErrorDisplayF').textContent = '--';
+                    $('bkComparisonF').innerHTML = '<div class="comp-text">⏳ Введите данные для расчёта</div>';
+                    $('bkComparisonF').className = 'bk-comparison';
+                    return;
+                }
+
+                $('ourLineF').textContent = (expectedF >= 0 ? '+' : '') + expectedF;
+
+                if (!hasBk) {
+                    $('bkLineDisplayF').textContent = 'не введена';
+                    $('bkDiffDisplayF').textContent = '--';
+                    $('bkMarginDisplayF').textContent = '--';
+                    $('bkErrorDisplayF').textContent = '--';
+                    $('bkComparisonF').innerHTML = '<div class="comp-text">📈 Введите линию БК для сравнения</div>';
+                    $('bkComparisonF').className = 'bk-comparison';
+                    return;
+                }
+
+                $('bkLineDisplayF').textContent = (bkLineF >= 0 ? '+' : '') + bkLineF;
+                const diffF = expectedF - bkLineF;
+                const diffAbsF = Math.abs(diffF);
+
+                $('bkDiffDisplayF').textContent = (diffF >= 0 ? '+' : '') + diffF.toFixed(1);
+                $('bkDiffDisplayF').style.color = diffAbsF < 1 ? '#f1c40f' : (diffF > 0 ? '#2ecc71' : '#e74c3c');
+
+                const marginF = (diffAbsF / Math.abs(expectedF)) * 100;
+                $('bkMarginDisplayF').textContent = marginF.toFixed(1) + '%';
+                $('bkMarginDisplayF').style.color = marginF < 5 ? '#f1c40f' : (marginF < 15 ? '#2ecc71' : '#e74c3c');
+
+                const errorF = Math.min((diffAbsF / Math.abs(expectedF)) * 100, 100);
+                $('bkErrorDisplayF').textContent = errorF.toFixed(0) + '%';
+                $('bkErrorDisplayF').style.color = errorF < 10 ? '#f1c40f' : (diffF > 0 ? '#2ecc71' : '#e74c3c');
+
+                if (diffAbsF < 1) {
+                    $('bkComparisonF').innerHTML =
+                        `<div class="comp-text">🟡 Линии близки (разница ${diffF.toFixed(1)}). Букмекер почти не ошибся.</div>`;
+                    $('bkComparisonF').className = 'bk-comparison warning';
+                } else if (diffF > 0) {
+                    $('bkComparisonF').innerHTML =
+                        `<div class="comp-text">🟢 Букмекер <span class="highlight">занизил</span> фору на ${diffF.toFixed(1)} очков. Ожидаемая фора ${(expectedF >= 0 ? '+' : '') + expectedF}, а БК даёт ${(bkLineF >= 0 ? '+' : '') + bkLineF}. <strong>Рекомендуем ФОРА ${(expectedF >= 0 ? '+' : '') + expectedF}</strong></div>`;
+                    $('bkComparisonF').className = 'bk-comparison';
+                } else {
+                    $('bkComparisonF').innerHTML =
+                        `<div class="comp-text">🔴 Букмекер <span class="highlight">завысил</span> фору на ${diffAbsF.toFixed(1)} очков. Ожидаемая фора ${(expectedF >= 0 ? '+' : '') + expectedF}, а БК даёт ${(bkLineF >= 0 ? '+' : '') + bkLineF}. <strong>Рекомендуем ФОРА ${(bkLineF >= 0 ? '+' : '') + bkLineF}</strong></div>`;
+                    $('bkComparisonF').className = 'bk-comparison danger';
+                }
+            }
+
+            function updateScenarioF(expectedF, bkLineF, hasBk) {
+                const optF = Math.round(expectedF * 1.2);
+                const baseF = expectedF;
+                const pessF = Math.round(expectedF * 0.8);
+
+                if (expectedF === 0) {
+                    $('scenarioFOptimistic').textContent = '--';
+                    $('scenarioFBase').textContent = '--';
+                    $('scenarioFPessimistic').textContent = '--';
+                    $('scenarioFVerdict').textContent = '⏳ Введите данные для анализа';
+                    $('scenarioFVerdict').className = 'scenario-verdict';
+                    return;
+                }
+
+                $('scenarioFOptimistic').textContent = (optF >= 0 ? '+' : '') + optF;
+                $('scenarioFBase').textContent = (baseF >= 0 ? '+' : '') + baseF;
+                $('scenarioFPessimistic').textContent = (pessF >= 0 ? '+' : '') + pessF;
+
+                const verdictEl = $('scenarioFVerdict');
+                if (hasBk) {
+                    const allWin = optF > bkLineF && baseF > bkLineF && pessF > bkLineF;
+                    const allLose = optF < bkLineF && baseF < bkLineF && pessF < bkLineF;
+                    if (allWin) {
+                        verdictEl.textContent =
+                            `🟢 ВСЕ сценарии выигрывают! Даже пессимистичный (${(pessF >= 0 ? '+' : '') + pessF}) > ${(bkLineF >= 0 ? '+' : '') + bkLineF}. ✅ БЕЗОПАСНО`;
+                        verdictEl.className = 'scenario-verdict';
+                    } else if (allLose) {
+                        verdictEl.textContent =
+                            `🔴 ВСЕ сценарии проигрывают! Даже оптимистичный (${(optF >= 0 ? '+' : '') + optF}) < ${(bkLineF >= 0 ? '+' : '') + bkLineF}. ⚠️ НЕЛЬЗЯ СТАВИТЬ`;
+                        verdictEl.className = 'scenario-verdict danger';
+                    } else {
+                        verdictEl.textContent =
+                            `🟡 Частичный выигрыш. Оптимистичный (${(optF >= 0 ? '+' : '') + optF}) > ${(bkLineF >= 0 ? '+' : '') + bkLineF}, но базовый (${(baseF >= 0 ? '+' : '') + baseF}) ${baseF > bkLineF ? '>' : '<'} ${(bkLineF >= 0 ? '+' : '') + bkLineF}. Риск умеренный.`;
+                        verdictEl.className = 'scenario-verdict warning';
+                    }
+                } else {
+                    verdictEl.textContent =
+                        `📊 Сценарии: оптимистичный ${(optF >= 0 ? '+' : '') + optF}, базовый ${(baseF >= 0 ? '+' : '') + baseF}, пессимистичный ${(pessF >= 0 ? '+' : '') + pessF}. Введите линию БК.`;
+                    verdictEl.className = 'scenario-verdict';
+                }
+            }
+
+            function updatePerfectF(result, hasBk, bkLineF) {
+                const expectedF = result.expectedF || 0;
+                const confidence = result.confidence || 0;
+                const diff = result.diff || 0;
+
+                let conditions = {
+                    confidence: confidence >= 80,
+                    diffF: false,
+                    signal: false,
+                    bkError: false,
+                    scenario: false,
+                    diffScore: diff < 20
+                };
+
+                if (hasBk && expectedF !== 0) {
+                    const diffF = Math.abs(expectedF - bkLineF);
+                    conditions.diffF = diffF >= 2;
+                    conditions.signal = diffF >= 1.5;
+                    const error = (diffF / Math.abs(expectedF)) * 100;
+                    conditions.bkError = error >= 15;
+                    const optF = Math.round(expectedF * 1.2);
+                    const baseF = expectedF;
+                    const pessF = Math.round(expectedF * 0.8);
+                    conditions.scenario = optF > bkLineF && baseF > bkLineF && pessF > bkLineF;
+                }
+
+                $('pConfidenceF').textContent = confidence + '%';
+                $('pConfidenceF').className = 'val' + (conditions.confidence ? ' ok' : ' no');
+
+                if (hasBk && expectedF !== 0) {
+                    const diffF = (expectedF - bkLineF).toFixed(1);
+                    $('pDiffF').textContent = (diffF >= 0 ? '+' : '') + diffF;
+                    $('pDiffF').className = 'val' + (conditions.diffF ? ' ok' : ' no');
+                } else {
+                    $('pDiffF').textContent = '--';
+                    $('pDiffF').className = 'val no';
+                }
+
+                $('pSignalF').textContent = hasBk && expectedF !== 0 && conditions.signal ? 'Сильный' : 'Слабый';
+                $('pSignalF').className = 'val' + (conditions.signal ? ' ok' : ' no');
+
+                $('pBkErrorF').textContent = conditions.bkError ? '✅ >15%' : '❌ <15%';
+                $('pBkErrorF').className = 'val' + (conditions.bkError ? ' ok' : ' no');
+
+                $('pScenarioF').textContent = conditions.scenario ? '✅ Все зелёные' : '❌ Есть риски';
+                $('pScenarioF').className = 'val' + (conditions.scenario ? ' ok' : ' no');
+
+                $('pDiffScoreF').textContent = diff + ' очков';
+                $('pDiffScoreF').className = 'val' + (conditions.diffScore ? ' ok' : ' no');
+
+                const allGreen = Object.values(conditions).every(v => v === true);
+                const statusEl = $('perfectStatusF');
+                const resultEl = $('perfectResultF');
+
+                if (allGreen) {
+                    statusEl.textContent = '✅ ВСЕ УСЛОВИЯ ВЫПОЛНЕНЫ!';
+                    statusEl.className = 'status ok';
+                    resultEl.textContent =
+                        `🟢 МОЖНО СТАВИТЬ! ФОРА ${(expectedF >= 0 ? '+' : '') + expectedF}. Вероятность победы: 97%`;
+                    resultEl.className = 'perfect-result ok';
+                } else {
+                    const failed = Object.entries(conditions)
+                        .filter(([key, val]) => val === false)
+                        .map(([key]) => {
+                            const names = {
+                                confidence: 'Индекс доверия',
+                                diffF: 'Разница (ожид. - БК)',
+                                signal: 'Сигнал',
+                                bkError: 'Ошибка БК',
+                                scenario: 'Сценарии',
+                                diffScore: 'Разница в счёте'
+                            };
+                            return names[key] || key;
+                        });
+                    statusEl.textContent = '⛔ Условия не выполнены';
+                    statusEl.className = 'status no';
+                    resultEl.textContent = '🔴 НЕЛЬЗЯ СТАВИТЬ! Не выполнены: ' + failed.join(', ');
+                    resultEl.className = 'perfect-result no';
+                }
+            }
+
+            // ===== ИСТОРИЯ =====
+            function renderFHistory() {
+                const list = $('historyListF');
+                let filtered = state.betsF;
+                if (state.currentFilterF === 'plus') filtered = state.betsF.filter(b => b.expectedF > 0);
+                else if (state.currentFilterF === 'minus') filtered = state.betsF.filter(b => b.expectedF < 0);
+                else if (state.currentFilterF === 'win') filtered = state.betsF.filter(b => b.outcome === 'win');
+                else if (state.currentFilterF === 'loss') filtered = state.betsF.filter(b => b.outcome === 'loss');
+                else if (state.currentFilterF === 'pending') filtered = state.betsF.filter(b => b.outcome === 'pending');
+
+                if (filtered.length === 0) {
+                    list.innerHTML = '<div class="text-muted text-center" style="padding:20px 0;">Нет ставок на форы</div>';
+                    return;
+                }
+
+                list.innerHTML = filtered.slice().reverse().map((b, idx) => {
+                    const realIndex = state.betsF.length - 1 - idx;
+                    const outcomeClass = b.outcome === 'win' ? 'win' : b.outcome === 'loss' ? 'loss' : 'pending';
+                    const emoji = b.outcome === 'win' ? '✅' : b.outcome === 'loss' ? '❌' : '⏳';
+                    const fText = (b.expectedF >= 0 ? '+' : '') + b.expectedF;
+                    return `<div class="history-item" onclick="App.openEditF(${realIndex})">
+                        <div class="left">
+                            <span>ФОРА ${fText} ${b.tag ? '<span class="tag">'+b.tag+'</span>' : ''}</span>
+                            <span class="date">${b.date} — ${b.match} (${b.confidence || '--'}%)</span>
+                        </div>
+                        <div class="right">
+                            <span class="${outcomeClass}">${emoji} ${b.result || '⏳'}</span>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            function renderFStats() {
+                const total = state.betsF.length;
+                const wins = state.betsF.filter(b => b.outcome === 'win').length;
+                const losses = state.betsF.filter(b => b.outcome === 'loss').length;
+                const winRate = (wins + losses) > 0 ? Math.round((wins / (wins + losses)) * 100) : 0;
+                const balance = wins - losses;
+                let profit = 0;
+                state.betsF.forEach(b => {
+                    if (b.outcome === 'win') profit += (b.odds || 1.85) - 1;
+                    else if (b.outcome === 'loss') profit -= 1;
+                });
+                const roi = total > 0 ? Math.round((profit / total) * 100) : 0;
+
+                $('statTotalF').textContent = total;
+                $('statWinRateF').textContent = (wins + losses) > 0 ? winRate + '%' : '0%';
+                $('statBalanceF').textContent = balance;
+                $('statROIF').textContent = roi + '%';
+
+                const best = state.betsF.filter(b => b.outcome === 'win');
+                if (best.length > 0) {
+                    const bestF = best.reduce((a, b) => (a.confidence || 0) > (b.confidence || 0) ? a : b);
+                    $('statBestF').textContent = 'ФОРА ' + (bestF.expectedF >= 0 ? '+' : '') + bestF.expectedF;
+                    $('statBestF').style.color = '#2ecc71';
+                } else {
+                    $('statBestF').textContent = 'Нет данных';
+                    $('statBestF').style.color = '#888';
+                }
+            }
+
+            function renderFChart() {
+                const chart = $('chartBarsF');
+                const last20 = state.betsF.slice(-20);
+                let bal = 0;
+                const data = [];
+                last20.forEach(b => {
+                    if (b.outcome === 'win') bal++;
+                    else if (b.outcome === 'loss') bal--;
+                    data.push(bal);
+                });
+                if (data.length === 0) {
+                    chart.innerHTML = '<span style="color:#888;font-size:12px;margin:auto;">Нет данных</span>';
+                    return;
+                }
+                const max = Math.max(1, ...data.map(Math.abs));
+                chart.innerHTML = data.map(v => {
+                    const h = Math.max(4, (Math.abs(v) / max) * 44);
+                    return `<div class="bar ${v < 0 ? 'loss' : ''}" style="height:${h}px;"></div>`;
+                }).join('');
+            }
+
+            function updateFInsights() {
+                const container = $('insightsContentF');
+                const completed = state.betsF.filter(b => b.outcome === 'win' || b.outcome === 'loss');
+                const total = completed.length;
+                const totalAll = state.betsF.length;
+
+                if (totalAll === 0) {
+                    container.innerHTML =
+                        `<div class="insight-item"><span class="icon">📊</span><span class="text">Нет ставок на форы. Сохраните первую ставку, чтобы увидеть аналитику.</span></div>`;
+                    return;
+                }
+
+                if (total === 0) {
+                    container.innerHTML =
+                        `<div class="insight-item"><span class="icon">⏳</span><span class="text">У вас есть ${totalAll} ставок на форы, но они ещё не завершены. Отредактируйте их, чтобы увидеть статистику.</span></div>`;
+                    return;
+                }
+
+                const wins = completed.filter(b => b.outcome === 'win').length;
+                const losses = completed.filter(b => b.outcome === 'loss').length;
+                const winRate = Math.round((wins / total) * 100);
+
+                let insights = [];
+
+                if (winRate >= 70) {
+                    insights.push(`🔥 Отличный результат по форам! ${winRate}% побед (${wins} из ${total}).`);
+                } else if (winRate >= 50) {
+                    insights.push(`📊 Средний результат по форам: ${winRate}% побед (${wins} из ${total}).`);
+                } else if (total >= 3) {
+                    insights.push(`⚠️ Низкая эффективность по форам: ${winRate}% побед (${wins} из ${total}).`);
+                } else {
+                    insights.push(`📊 Пока мало данных (${total} ставок). Сделайте больше ставок для точной аналитики.`);
+                }
+
+                const plusBets = state.betsF.filter(b => b.expectedF > 0 && (b.outcome === 'win' || b.outcome === 'loss'));
+                const minusBets = state.betsF.filter(b => b.expectedF < 0 && (b.outcome === 'win' || b.outcome === 'loss'));
+
+                if (plusBets.length >= 3) {
+                    const plusWins = plusBets.filter(b => b.outcome === 'win').length;
+                    const plusRate = Math.round((plusWins / plusBets.length) * 100);
+                    const emoji = plusRate >= 60 ? '✅' : '⚠️';
+                    insights.push(`${emoji} Плюсовые форы (Ф1): ${plusRate}% побед (${plusWins} из ${plusBets.length})`);
+                }
+
+                if (minusBets.length >= 3) {
+                    const minusWins = minusBets.filter(b => b.outcome === 'win').length;
+                    const minusRate = Math.round((minusWins / minusBets.length) * 100);
+                    const emoji = minusRate >= 60 ? '✅' : '⚠️';
+                    insights.push(`${emoji} Минусовые форы (Ф2): ${minusRate}% побед (${minusWins} из ${minusBets.length})`);
+                }
+
+                if (insights.length > 5) insights = insights.slice(0, 5);
+
+                container.innerHTML = insights.map(text =>
+                    `<div class="insight-item"><span class="icon">•</span><span class="text">${text}</span></div>`
+                ).join('');
+            }
+
+            function setFilterF(filter, btn) {
+                state.currentFilterF = filter;
+                qsa('#historyFiltersF button').forEach(b => b.classList.remove('active'));
+                if (btn) btn.classList.add('active');
+                renderFHistory();
+            }
+
+            function openEditF(index) {
+                state.editIndexF = index;
+                const b = state.betsF[index];
+                $('editOutcome').value = b.outcome || 'pending';
+                $('editTag').value = b.tag || '';
+                $('editOdds').value = b.odds || 1.85;
+                $('editModal').classList.add('show');
+            }
+
+            function saveEditF() {
+                if (state.editIndexF < 0 || state.editIndexF >= state.betsF.length) return;
+                const b = state.betsF[state.editIndexF];
+                const outcome = $('editOutcome').value;
+                b.outcome = outcome;
+                b.tag = $('editTag').value;
+                b.odds = safeNumber($('editOdds').value, 1.85);
+                b.result = outcome === 'win' ? '✅ Выигрыш' : outcome === 'loss' ? '❌ Проигрыш' : '⏳ Ожидание';
+                safeSave('betsF', state.betsF);
+                closeEdit();
+                renderFHistory();
+                renderFStats();
+                renderFChart();
+                updateFInsights();
+                showToast('✅ Ставка обновлена', 'success');
+            }
+
+            function closeEdit() {
+                $('editModal').classList.remove('show');
+                state.editIndexF = -1;
+            }
+
+            function clearFHistory() {
+                if (confirm('Удалить всю историю ставок на форы?')) {
+                    state.betsF = [];
+                    safeSave('betsF', state.betsF);
+                    renderFHistory();
+                    renderFStats();
+                    renderFChart();
+                    updateFInsights();
+                    showToast('🗑️ История фор очищена', 'success');
+                }
+            }
+
+            function exportFData() {
+                const data = { betsF: state.betsF, date: new Date().toISOString() };
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `fors_backup_${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+
+            function importFData(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        if (!data || typeof data !== 'object') throw new Error('Неверный формат');
+                        if (data.betsF) {
+                            if (!Array.isArray(data.betsF)) throw new Error('Поле betsF должно быть массивом');
+                            state.betsF = data.betsF;
+                            safeSave('betsF', state.betsF);
+                            renderFHistory();
+                            renderFStats();
+                            renderFChart();
+                            updateFInsights();
+                            showToast('✅ Данные по форам импортированы!', 'success');
+                        } else {
+                            showToast('⚠️ Файл не содержит данных по форам', 'error');
+                        }
+                    } catch (err) {
+                        showToast('❌ Ошибка чтения: ' + err.message, 'error');
+                    }
+                };
+                reader.readAsText(file);
+                event.target.value = '';
+            }
+
+            function resetFData() {
+                if (confirm('Сбросить все данные по форам?')) {
+                    state.betsF = [];
+                    safeSave('betsF', state.betsF);
+                    renderFHistory();
+                    renderFStats();
+                    renderFChart();
+                    updateFInsights();
+                    showToast('✅ Данные по форам сброшены', 'success');
+                }
+            }
+
+            function resetAllData() {
+                if (confirm('⚠️ Сбросить ВСЕ данные? Отменить нельзя!')) {
+                    if (confirm('Вы уверены?')) {
+                        localStorage.clear();
+                        location.reload();
+                    }
+                }
+            }
+
+            // ===== СОХРАНЕНИЕ СТАВКИ =====
+            function saveFBet() {
+                const result = calculateF();
+                const expectedF = result.expectedF || 0;
+                const match = $('matchName').value || 'Матч';
+                const bkLineF = safeNumber($('bkLineFInput')?.value);
+
+                if (expectedF === 0) {
+                    showToast('⚠️ Сначала введите данные и нажмите "Рассчитать"!', 'error');
+                    return;
+                }
+
+                const fBet = {
+                    date: new Date().toLocaleString(),
+                    match: match,
+                    expectedF: expectedF,
+                    diff: getDiff(),
+                    confidence: result.confidence || 0,
+                    bkLineF: bkLineF,
+                    tag: '',
+                    odds: 1.85,
+                    outcome: 'pending',
+                    result: '⏳ Ожидание'
+                };
+                state.betsF.push(fBet);
+                safeSave('betsF', state.betsF);
+                renderFHistory();
+                renderFStats();
+                renderFChart();
+                updateFInsights();
+                showToast('✅ Ставка на фору сохранена!', 'success');
+            }
+
+            function openChecklist() {
+                const result = calculateF();
+                if (result.expectedF === 0) {
+                    showToast('⚠️ Сначала введите данные и нажмите "Рассчитать"!', 'error');
+                    return;
+                }
+
+                const conf = result.confidence || 0;
+                const fivePercent = Math.round(state.bankroll * 0.05);
+                const chk5Percent = $('chk5Percent');
+                if (state.bankroll <= 0) {
+                    chk5Percent.textContent = '⚠️ Не задан размер банка в настройках!';
+                    chk5Percent.style.color = '#f1c40f';
+                } else {
+                    chk5Percent.textContent = `${fivePercent} ₽ (5% от ${state.bankroll} ₽)`;
+                    chk5Percent.style.color = '#2ecc71';
+                }
+
+                ['chk1', 'chk2', 'chk3', 'chk4', 'chk5'].forEach(id => $(id).checked = false);
+
+                $('checklistConfidence').textContent = conf + '%';
+                const summary = $('checklistSummary');
+                if (conf >= 70) {
+                    summary.className = 'checklist-summary';
+                    $('checklistConfidence').className = 'summary-value green';
+                } else if (conf >= 40) {
+                    summary.className = 'checklist-summary warning';
+                    $('checklistConfidence').className = 'summary-value yellow';
+                } else {
+                    summary.className = 'checklist-summary danger';
+                    $('checklistConfidence').className = 'summary-value red';
+                }
+
+                $('checklistOverlay').classList.add('show');
+                updateChecklist();
+            }
+
+            function updateChecklist() {
+                const allChecked = ['chk1', 'chk2', 'chk3', 'chk4', 'chk5'].every(id => $(id).checked);
+                $('checklistConfirm').disabled = !allChecked;
+            }
+
+            function closeChecklist() {
+                $('checklistOverlay').classList.remove('show');
+            }
+
+            function confirmChecklist() {
+                if ($('checklistConfirm').disabled) return;
+                saveFBet();
+                closeChecklist();
+            }
+
+            // ===== НАСТРОЙКИ =====
+            function loadSettings() {
+                $('bankroll').value = state.bankroll || '';
+                $('league').value = state.settings.league || 'women';
+                const preset = LEAGUE_PRESETS[state.settings.league] || LEAGUE_PRESETS.women;
+                $('baseTempo').value = (state.settings.league === 'custom' ? state.baseTempo : preset.base).toFixed(1);
+                const threshold = state.settings.signalThreshold || preset.threshold;
+                $('signalThreshold').value = threshold;
+                $('signalThresholdValue').textContent = threshold.toFixed(1);
+                $('updateInterval').value = state.settings.updateInterval || 30;
+                $('enableLearning').value = state.settings.enableLearning ? 'true' : 'false';
+            }
+
+            function saveSettings() {
+                const newBankroll = safeNumber($('bankroll').value);
+                if (newBankroll >= 0) {
+                    state.bankroll = newBankroll;
+                    safeSave('bankroll', state.bankroll);
+                }
+                state.settings.league = $('league').value;
+                const manualBase = safeNumber($('baseTempo').value);
+                if (manualBase > 0) {
+                    state.baseTempo = manualBase;
+                    safeSave('baseTempo', state.baseTempo);
+                }
+                state.settings.signalThreshold = safeNumber($('signalThreshold').value, 1.5);
+                state.settings.updateInterval = parseInt($('updateInterval').value) || 30;
+                state.settings.enableLearning = $('enableLearning').value === 'true';
+                safeSave('settings', state.settings);
+                $('settingsStatus').textContent = '✅ Настройки сохранены!';
+                setTimeout(() => { $('settingsStatus').textContent = ''; }, 2000);
+                showToast('✅ Настройки сохранены', 'success');
+            }
+
+            function resetSettings() {
+                if (confirm('Сбросить все настройки по умолчанию?')) {
+                    state.settings = { ...DEFAULT_SETTINGS };
+                    state.baseTempo = 3.5;
+                    state.bankroll = 0;
+                    safeSave('baseTempo', state.baseTempo);
+                    safeSave('bankroll', state.bankroll);
+                    safeSave('settings', state.settings);
+                    loadSettings();
+                    $('settingsStatus').textContent = '🔄 Настройки сброшены!';
+                    setTimeout(() => { $('settingsStatus').textContent = ''; }, 2000);
+                    showToast('🔄 Настройки сброшены', 'info');
+                }
+            }
+
+            // ===== НАВИГАЦИЯ =====
+            let touchStartX = 0;
+            let currentScreen = 0;
+            const dots = qsa('.dot');
+            const container = $('screensContainer');
+
+            container.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            container.addEventListener('touchend', function(e) {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) < 40) return;
+                if (diff > 0 && currentScreen < 1) currentScreen++;
+                else if (diff < 0 && currentScreen > 0) currentScreen--;
+                else return;
+                goToScreen(currentScreen);
+            }, { passive: true });
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    currentScreen = index;
+                    goToScreen(currentScreen);
+                });
+            });
+
+            function goToScreen(index) {
+                container.scrollTo({ left: index * window.innerWidth, behavior: 'smooth' });
+                dots.forEach((d, i) => { d.classList.toggle('active', i === index); });
+            }
+
+            container.addEventListener('scroll', function() {
+                const index = Math.round(this.scrollLeft / window.innerWidth);
+                if (index !== currentScreen && index >= 0 && index < 2) {
+                    currentScreen = index;
+                    dots.forEach((d, i) => { d.classList.toggle('active', i === index); });
+                }
+            }, { passive: true });
+
+            // ===== ОБРАБОТЧИКИ =====
+            function handleCalculate() {
+                const segments = getSegmentScores();
+                const totalScore = segments.reduce((a, b) => a + b, 0);
+                if (totalScore === 0) {
+                    const btn = qs('.calc-btn');
+                    btn.textContent = '⚠️ Введите очки!';
+                    btn.className = 'calc-btn error';
+                    setTimeout(() => {
+                        btn.textContent = '⚡ Рассчитать';
+                        btn.className = 'calc-btn';
+                    }, 2000);
+                    return;
+                }
+                updateAll();
+                const btn = qs('.calc-btn');
+                btn.textContent = '✅ Рассчитано!';
+                btn.className = 'calc-btn calculated';
+                setTimeout(() => {
+                    btn.textContent = '⚡ Рассчитать';
+                    btn.className = 'calc-btn';
+                }, 1500);
+                showToast('✅ Расчет выполнен!', 'success');
+            }
+
+            // ===== DEBOUNCE =====
+            let updateTimeout = null;
+
+            function debouncedUpdate() {
+                if (updateTimeout) clearTimeout(updateTimeout);
+                updateTimeout = setTimeout(updateAll, 200);
+            }
+
+            // ===== ИНИЦИАЛИЗАЦИЯ =====
+            function init() {
+                initState();
+                loadTheme();
+                loadSettings();
+
+                // Тестовые данные
+                const hasRun = localStorage.getItem('hasRun');
+                if (!hasRun) {
+                    $('s0').value = 6;
+                    $('s2').value = 4;
+                    $('s4').value = 8;
+                    $('s6').value = 10;
+                    $('s8').value = 5;
+                    $('diff').value = 14;
+                    $('matchName').value = 'Команда А - Команда Б';
+                    safeSave('hasRun', 'true');
+                    setTimeout(updateAll, 100);
+                }
+
+                renderFHistory();
+                renderFStats();
+                renderFChart();
+                updateFInsights();
+
+                // События
+                qsa('#s0, #s2, #s4, #s6, #s8, #diff').forEach(el => {
+                    el.addEventListener('input', function() {
+                        const segments = getSegmentScores();
+                        const total = segments.reduce((a, b) => a + b, 0);
+                        $('totalScoreDisplay').textContent = total;
+                        debouncedUpdate();
+                    });
+                });
+
+                $('bkLineFInput').addEventListener('input', debouncedUpdate);
+                $('matchName').addEventListener('input', debouncedUpdate);
+
+                $('signalThreshold').addEventListener('input', function() {
+                    $('signalThresholdValue').textContent = this.value;
+                });
+
+                $('league').addEventListener('change', function() {
+                    const preset = LEAGUE_PRESETS[this.value] || LEAGUE_PRESETS.women;
+                    if (this.value !== 'custom') {
+                        $('baseTempo').value = preset.base.toFixed(1);
+                        $('signalThreshold').value = preset.threshold;
+                        $('signalThresholdValue').textContent = preset.threshold.toFixed(1);
+                    }
+                });
+
+                console.log('🚀 Форы PRO — финальная версия со всеми улучшениями!');
+                console.log('✅ 6 улучшений для экрана фор:');
+                console.log('  1. 🔄 Инверсия форы');
+                console.log('  2. 📊 Тепловая карта');
+                console.log('  3. 🎯 Целевой коридор');
+                console.log('  4. 📊 Связь форы с тоталом');
+                console.log('  5. 🎯 Динамическая корректировка');
+                console.log('  6. 🏀 Статистика по соперникам');
+            }
+
+            // ===== ПУБЛИЧНЫЙ API =====
+            return {
+                handleCalculate,
+                saveFBet,
+                openChecklist,
+                updateChecklist,
+                closeChecklist,
+                confirmChecklist,
+                renderFHistory,
+                renderFStats,
+                renderFChart,
+                updateFInsights,
+                setFilterF,
+                openEditF,
+                saveEditF,
+                closeEdit,
+                clearFHistory,
+                exportFData,
+                importFData,
+                resetFData,
+                resetAllData,
+                loadSettings,
+                saveSettings,
+                resetSettings,
+                toggleTheme,
+                goToScreen,
+                init
+            };
+        })();
+
+        // ===== ЗАПУСК =====
+        document.addEventListener('DOMContentLoaded', function() {
+            App.init();
+        });
+    </script>
+</body>
+</html>
